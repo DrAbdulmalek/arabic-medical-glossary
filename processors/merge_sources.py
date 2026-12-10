@@ -32,8 +32,14 @@ def merge_all_sources():
         source_name = filename.replace(".json", "")
         filepath = os.path.join(sources_dir, filename)
 
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            raise RuntimeError(
+                f"ملف المصدر {filepath} ليس JSON صالحاً ({e}) — "
+                "تحقق من `lfs: true` في خطوة Checkout (ربما مؤشر Git LFS)"
+            ) from e
 
         source_terms = 0
         for term_hash, term_data in data.get("terms", {}).items():

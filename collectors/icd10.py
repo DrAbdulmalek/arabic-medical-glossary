@@ -54,12 +54,14 @@ class ICD10Collector(BaseCollector):
                 response.raise_for_status()
                 data = response.json()
 
-                # البنية: [count, [codes], [names], [...]]
-                # data[1] = codes, data[2] = names
-                codes = data[1] if len(data) > 1 else []
-                names = data[2] if len(data) > 2 else []
+                # البنية: [count, [codes], null, [[code, name], ...]]
+                # data[3] = صفوف العرض [code, name] (data[2] دائماً null)
+                rows = data[3] if len(data) > 3 and data[3] else []
 
-                for code, name in zip(codes, names):
+                for row in rows:
+                    code = row[0] if len(row) > 0 else ""
+                    name = row[1] if len(row) > 1 else ""
+
                     if not code or not name:
                         continue
 

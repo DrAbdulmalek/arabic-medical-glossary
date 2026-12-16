@@ -58,6 +58,7 @@ class LOINCCollector(BaseCollector):
 
         for code in common_codes:
             try:
+                # Documented FHIR form: /CodeSystem/$lookup?system=http://loinc.org&code=...
                 url = f"{self.api_base}/CodeSystem/$lookup"
                 params = {"system": "http://loinc.org", "code": code, "_format": "json"}
 

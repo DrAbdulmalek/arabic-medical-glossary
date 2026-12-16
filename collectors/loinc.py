@@ -58,8 +58,9 @@ class LOINCCollector(BaseCollector):
 
         for code in common_codes:
             try:
-                url = f"{self.api_base}/CodeSystem/http://loinc.org/$lookup"
-                params = {"code": code, "_format": "json"}
+                # Documented FHIR form: /CodeSystem/$lookup?system=http://loinc.org&code=...
+                url = f"{self.api_base}/CodeSystem/$lookup"
+                params = {"system": "http://loinc.org", "code": code, "_format": "json"}
 
                 response = self.session.get(
                     url, params=params, auth=(self.username, self.password), timeout=30
@@ -118,8 +119,13 @@ class LOINCCollector(BaseCollector):
     def _get_code_properties(self, code: str) -> dict:
         """جلب خصائص إضافية للكود"""
         try:
-            url = f"{self.api_base}/CodeSystem/http://loinc.org/$lookup"
-            params = {"code": code, "property": "*", "_format": "json"}
+            url = f"{self.api_base}/CodeSystem/$lookup"
+            params = {
+                "system": "http://loinc.org",
+                "code": code,
+                "property": "*",
+                "_format": "json",
+            }
 
             response = self.session.get(
                 url, params=params, auth=(self.username, self.password), timeout=30

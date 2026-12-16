@@ -81,17 +81,21 @@ class LOINCCollector(BaseCollector):
 
                 for param in parameter:
                     param_name = param.get("name", "")
-                    if param_name == "name":
+                    # FHIR $lookup: "name" is the CodeSystem name ("LOINC"
+                    # for every code), "display" is the concept name.
+                    # Preferring "name" made all 16 codes collapse into a
+                    # single term "LOINC" under the term+source hash.
+                    if param_name == "display":
                         name = param.get("valueString", "")
-                    elif param_name == "display":
-                        if not name:
-                            name = param.get("valueString", "")
                     elif param_name == "designation":
                         # يمكن أن يحتوي على تعريفات إضافية
                         pass
 
                 # جلب خصائص إضافية
                 properties = self._get_code_properties(code)
+
+                if not name:
+                    name = f"LOINC {code}"
 
                 if name:
                     entry = TermEntry(

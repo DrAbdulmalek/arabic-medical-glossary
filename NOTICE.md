@@ -4,9 +4,9 @@ This repository's code is MIT-licensed. Some collected data files contain
 verbatim titles/codes from third-party classifications, redistributed under
 their own licences with attribution:
 
-## ICD-11 (WHO)
+## ICD-11 and ICF (WHO)
 
-ICD-11 titles, codes and URIs are © World Health Organization, licensed
+ICD-11 and ICF titles, codes and URIs are © World Health Organization, licensed
 under CC BY-ND 3.0 IGO. Each collected entry keeps code, title and entity
 URI together, unmodified and untranslated, per the licence conditions for
 incorporation into software.

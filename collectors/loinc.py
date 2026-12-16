@@ -120,7 +120,12 @@ class LOINCCollector(BaseCollector):
         """جلب خصائص إضافية للكود"""
         try:
             url = f"{self.api_base}/CodeSystem/$lookup"
-            params = {"system": "http://loinc.org", "code": code, "property": "*", "_format": "json"}
+            params = {
+                "system": "http://loinc.org",
+                "code": code,
+                "property": "*",
+                "_format": "json",
+            }
 
             response = self.session.get(
                 url, params=params, auth=(self.username, self.password), timeout=30

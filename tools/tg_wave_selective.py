@@ -484,6 +484,91 @@ def append_jsonl(path, record):
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+import re as _re
+import urllib.parse as _up
+import urllib.request as _ur
+
+_LINK_RE = _re.compile(r"https?://[^\s<>\")\]]+")
+_LINK_EXTS = (
+    ".pdf",
+    ".epub",
+    ".docx",
+    ".doc",
+    ".zip",
+    ".rar",
+    ".7z",
+    ".xlsx",
+    ".xls",
+    ".pptx",
+    ".txt",
+    ".csv",
+    ".json",
+    ".mobi",
+    ".azw3",
+    ".chm",
+    ".djvu",
+    ".mdx",
+    ".mdd",
+)
+_LINK_HOSTS = (
+    "drive.google.com",
+    "dropbox.com",
+    "mediafire.com",
+    "archive.org/download",
+    "cloud.freemdict.com",
+)
+
+
+def file_links(text):
+    out = []
+    for u in _LINK_RE.findall(text or ""):
+        u = u.rstrip(".,;")
+        if _up.urlparse(u).path.lower().endswith(_LINK_EXTS) or any(
+            h in u for h in _LINK_HOSTS
+        ):
+            out.append(u)
+    return out
+
+
+def direct_url(url):
+    m = _re.search(r"drive\.google\.com/(?:file/d/|open\?id=)([\w-]+)", url)
+    if m:
+        return (
+            "https://drive.usercontent.google.com/download"
+            f"?id={m.group(1)}&export=download&confirm=t"
+        )
+    if "dropbox.com" in url:
+        return url.replace("dl=0", "dl=1")
+    return url
+
+
+def download_link(url, dest_dir):
+    from pathlib import Path as _P
+
+    req = _ur.Request(direct_url(url), headers={"User-Agent": "Mozilla/5.0"})
+    with _ur.urlopen(req, timeout=120) as resp:
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if "text/html" in ctype:
+            raise RuntimeError(f"got HTML page, not a file ({ctype})")
+        name = _P(_up.urlparse(resp.geturl()).path).name
+        if not name or "." not in name:
+            cd = resp.headers.get("Content-Disposition", "")
+            m = _re.search(r'filename="?([^";]+)', cd)
+            name = m.group(1) if m else "downloaded_file"
+        path = _P(dest_dir) / name
+        size = 0
+        with open(path, "wb") as fh:
+            while True:
+                chunk = resp.read(1024 * 256)
+                if not chunk:
+                    break
+                size += len(chunk)
+                if size > 500 * 1024 * 1024:
+                    raise RuntimeError("link file exceeds 500MB cap")
+                fh.write(chunk)
+    return path, size
+
+
 class ProgressStore:
     """ملف تقدم (JSON) يُكتب ذرياً؛ نقطة الحفظ = last_msg_id لكل مصدر."""
 
@@ -699,6 +784,27 @@ class WaveEngine:
         """نسخ حقيقي: المستندات تُنزَّل ثم تُرفع من جديد، لأن إعادة استخدام
         مرجع الوسائط خادمياً يجعل تيليجرام يعرض «لا يمكن عرض هذه الرسالة
         بسبب انتهاك حقوق النشر» للمحتوى المحمي. النصوص والصور كما هي."""
+        links = file_links(msg.message or "")
+        if links and not getattr(msg, "media", None):
+            import tempfile
+
+            sent = None
+            for url in links:
+                with tempfile.TemporaryDirectory() as td:
+                    path, size = await asyncio.to_thread(download_link, url, td)
+                    sent = await self.client.send_file(
+                        self.target,
+                        str(path),
+                        caption=f"{(msg.message or '')[:900]}\n{url}"[:1024],
+                    )
+                    sent_size = getattr(
+                        getattr(getattr(sent, "media", None), "document", None),
+                        "size",
+                        None,
+                    )
+                    if sent_size != size:
+                        raise RuntimeError(f"verify link size {sent_size} != {size}")
+            return sent
         if getattr(msg, "media", None):
             import tempfile
 

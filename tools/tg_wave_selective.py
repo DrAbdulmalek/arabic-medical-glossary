@@ -475,6 +475,13 @@ def parse_sources(path):
     return specs, errors
 
 
+def append_jsonl(path, record):
+    """سجل أحداث/إعادة محاولة بصيغة JSONL — سطر لكل حدث، قابل للتحليل."""
+    record = {"ts": datetime.now(timezone.utc).isoformat(), **record}
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 class ProgressStore:
     """ملف تقدم (JSON) يُكتب ذرياً؛ نقطة الحفظ = last_msg_id لكل مصدر."""
 
@@ -860,6 +867,15 @@ class WaveEngine:
                         self.progress.bump(state, "errors")
                         state["error"] = f"{type(exc).__name__}: {exc}"
                         consecutive_errors += 1
+                        append_jsonl(
+                            "tg_wave_retry.jsonl",
+                            {
+                                "source": spec.raw,
+                                "title": state.get("title"),
+                                "msg_id": msg.id,
+                                "error": f"{type(exc).__name__}: {exc}",
+                            },
+                        )
                         log.warning(
                             "خطأ RPC في مصدر %s رسالة #%s: %s",
                             state.get("title") or spec.raw,
@@ -883,6 +899,15 @@ class WaveEngine:
                         self.progress.bump(state, "errors")
                         state["error"] = f"{type(exc).__name__}: {exc}"
                         consecutive_errors += 1
+                        append_jsonl(
+                            "tg_wave_retry.jsonl",
+                            {
+                                "source": spec.raw,
+                                "title": state.get("title"),
+                                "msg_id": msg.id,
+                                "error": f"{type(exc).__name__}: {exc}",
+                            },
+                        )
                         log.warning(
                             "خطأ غير RPC في مصدر %s رسالة #%s: %s: %s",
                             state.get("title") or spec.raw,

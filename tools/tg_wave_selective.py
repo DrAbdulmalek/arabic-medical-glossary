@@ -690,7 +690,7 @@ class WaveEngine:
         """نسخ حقيقي: المستندات تُنزَّل ثم تُرفع من جديد، لأن إعادة استخدام
         مرجع الوسائط خادمياً يجعل تيليجرام يعرض «لا يمكن عرض هذه الرسالة
         بسبب انتهاك حقوق النشر» للمحتوى المحمي. النصوص والصور كما هي."""
-        if getattr(msg, "document", None):
+        if getattr(msg, "media", None):
             import tempfile
 
             with tempfile.TemporaryDirectory() as td:

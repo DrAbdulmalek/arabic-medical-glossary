@@ -94,7 +94,20 @@ def direct_url(url):
     return url
 
 
+def mediafire_direct(url):
+    """استخراج رابط التنزيل المباشر من صفحة MediaFire."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        html = resp.read().decode("utf-8", "ignore")
+    m = re.search(r'href="(https://download[^"]+)"', html)
+    if not m:
+        raise RuntimeError("mediafire: no download link found")
+    return m.group(1)
+
+
 def download(url, dest_dir):
+    if "mediafire.com" in url:
+        url = mediafire_direct(url)
     url = direct_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=120) as resp:

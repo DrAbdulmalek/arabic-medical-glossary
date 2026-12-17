@@ -726,8 +726,8 @@ def install_signal_handlers(engine):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def build_client(args):
-    api_id = args.api_id or os.environ.get("TG_API_ID")
-    api_hash = args.api_hash or os.environ.get("TG_API_HASH")
+    api_id = args.api_id or os.environ.get("TG_API_ID") or os.environ.get("TELEGRAM_API_ID")
+    api_hash = args.api_hash or os.environ.get("TG_API_HASH") or os.environ.get("TELEGRAM_API_HASH")
     if not api_id or not api_hash:
         print("خطأ: يحتاج المحرك TG_API_ID وTG_API_HASH (متغيرات البيئة أو --api-id/--api-hash).\n"
               "يؤخذان من my.telegram.org > API development tools. لا تلصقهما في أي محادثة.",
@@ -736,7 +736,12 @@ def build_client(args):
     proxy = None
     if args.proxy:
         proxy = parse_proxy(args.proxy)
-    return TelegramClient(args.session, int(api_id), api_hash,
+    session = args.session
+    env_session = os.environ.get("TELEGRAM_SESSION")
+    if env_session:
+        from telethon.sessions import StringSession
+        session = StringSession(env_session)
+    return TelegramClient(session, int(api_id), api_hash,
                           connection_retries=args.conn_retries,
                           retry_delay=args.retry_delay,
                           request_retries=3,

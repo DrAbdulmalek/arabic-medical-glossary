@@ -75,9 +75,32 @@ def log_event(record):
     print(record)
 
 
+def direct_url(url):
+    """روابط خدمات التخزين إلى روابط تنزيل مباشرة."""
+    m = re.search(r"drive\.google\.com/file/d/([\w-]+)", url)
+    if m:
+        return (
+            "https://drive.usercontent.google.com/download"
+            f"?id={m.group(1)}&export=download&confirm=t"
+        )
+    m = re.search(r"drive\.google\.com/open\?id=([\w-]+)", url)
+    if m:
+        return (
+            "https://drive.usercontent.google.com/download"
+            f"?id={m.group(1)}&export=download&confirm=t"
+        )
+    if "dropbox.com" in url:
+        return url.replace("dl=0", "dl=1")
+    return url
+
+
 def download(url, dest_dir):
+    url = direct_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=120) as resp:
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if "text/html" in ctype:
+            raise RuntimeError(f"got HTML page, not a file ({ctype})")
         name = Path(urllib.parse.urlparse(resp.geturl()).path).name
         if not name or "." not in name:
             cd = resp.headers.get("Content-Disposition", "")

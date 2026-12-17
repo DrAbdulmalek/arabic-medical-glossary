@@ -105,6 +105,16 @@ class BaseCollector(ABC):
                 "last_update": None,
                 "errors_log": [],
             }
+        except json.JSONDecodeError as e:
+            # الملف موجود لكنه ليس JSON صالحاً — غالباً مؤشر Git LFS غير مُنزَّل
+            # (تحقق من `lfs: true` في خطوة Checkout في الـ workflow).
+            # لا نعيد قيماً افتراضية هنا: الكتابة فوق ملف حالة تالف ستمحو سجل التقدم.
+            self.logger.error(
+                "ملف الحالة %s ليس JSON صالحاً (%s) — تحقق من سحب LFS",
+                self.progress_file,
+                e,
+            )
+            raise
 
     def save_progress(self, progress: dict):
         progress["last_update"] = datetime.now().isoformat()
@@ -128,6 +138,15 @@ class BaseCollector(ABC):
                 },
             }
             return self._data_cache
+        except json.JSONDecodeError as e:
+            # الملف موجود لكنه ليس JSON صالحاً — غالباً مؤشر Git LFS غير مُنزَّل
+            # (تحقق من `lfs: true` في خطوة Checkout في الـ workflow).
+            self.logger.error(
+                "ملف المصدر %s ليس JSON صالحاً (%s) — تحقق من سحب LFS",
+                self.source_file,
+                e,
+            )
+            raise
 
     def save_source_data(self, data: dict):
         data["metadata"]["last_updated"] = datetime.now().isoformat()
@@ -213,6 +232,7 @@ class BaseCollector(ABC):
         source_progress["last_run"] = datetime.now().isoformat()
         self.save_progress(progress)
 
+        _fatal_error = None
         try:
             new_count = self.collect()
             # حفظ أي مصطلحات متبقية في الـ buffer
@@ -238,10 +258,17 @@ class BaseCollector(ABC):
             )
             self.logger.error(f"❌ فشل: {e}")
             new_count = 0
+            if isinstance(e, json.JSONDecodeError):
+                # ملف حالة/مصدر تالف (غالباً مؤشر LFS): سُجّل الفشل أعلاه،
+                # ثم افشل بصوت عالٍ بدل الخروج 0 وكأن الجمع نجح.
+                _fatal_error = e
 
         total = sum(s.get("terms_collected", 0) for s in progress["sources"].values())
         progress["total_terms"] = total
         self.save_progress(progress)
+
+        if _fatal_error is not None:
+            raise _fatal_error
 
         return {
             "source": self.source_name,

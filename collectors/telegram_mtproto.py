@@ -5,6 +5,7 @@ Supports StringSession for CI/CD environments.
 """
 
 import os
+import re
 import json
 import asyncio
 from datetime import datetime
@@ -12,6 +13,53 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 from collectors.base import BaseCollector, TermEntry
+
+# --- Publication guard -------------------------------------------------------
+# This collector reads a PRIVATE channel and its output is merged into a
+# PUBLIC repository in the same workflow run, with no review point between
+# collection and publication. Two protections therefore apply:
+#   1. Secret-like entries are dropped before they can reach the source file.
+#   2. Dry-run is the default: counts are logged, but no source file is
+#      written (so nothing can be merged/published) until the owner enables
+#      publishing by committing collectors/telegram_publish.enabled.
+SECRET_PATTERNS = [
+    ("github_token", re.compile(r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("github_pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("hf_token", re.compile(r"\bhf_[A-Za-z0-9]{20,}\b")),
+    ("openai_key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
+    ("aws_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("slack_token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b")),
+    ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.")),
+    ("url_credentials", re.compile(r"://[^/\s:@]+:[^/\s:@]+@")),
+    ("telegram_invite", re.compile(r"t\.me/\+[A-Za-z0-9_-]{8,}")),
+    (
+        "secret_keyword",
+        re.compile(
+            r"(?i)\b(token|password|passwd|secret|api[_-]?key|access[_-]?key"
+            r"|private[_-]?key|توكن|كلمة المرور|كلمه المرور|مفتاح)\b\s*[:=]",
+        ),
+    ),
+    ("long_hex", re.compile(r"\b[0-9a-fA-F]{32,}\b")),
+    (
+        "long_base64",
+        re.compile(
+            r"\b(?=[A-Za-z0-9+/=_-]{40,}\b)(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])[A-Za-z0-9+/=_-]+\b"
+        ),
+    ),
+    ("phone", re.compile(r"\+\d{10,15}\b")),
+]
+
+PUBLISH_FLAG = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "telegram_publish.enabled"
+)
+
+
+def secret_pattern_hit(text: str):
+    """Return the name of the first secret pattern matching text, else None."""
+    for name, pattern in SECRET_PATTERNS:
+        if pattern.search(text or ""):
+            return name
+    return None
 
 
 class TelegramCollector(BaseCollector):
@@ -34,6 +82,25 @@ class TelegramCollector(BaseCollector):
         os.makedirs(self.download_dir, exist_ok=True)
 
         self.processed_log = os.path.join(self.progress_dir, "telegram_processed.json")
+        self.publish_enabled = os.path.exists(PUBLISH_FLAG)
+        self.accepted_count = 0
+        self.redacted_counts = {}
+
+    def add_term(self, entry: TermEntry) -> bool:
+        hit = secret_pattern_hit(f"{entry.term} {entry.definition}")
+        if hit:
+            self.redacted_counts[hit] = self.redacted_counts.get(hit, 0) + 1
+            return False
+        added = super().add_term(entry)
+        if added:
+            self.accepted_count += 1
+        return added
+
+    def save_source_data(self, data: dict):
+        if not self.publish_enabled:
+            # Dry-run: never write a mergeable source file.
+            return
+        super().save_source_data(data)
 
     def _create_session(self):
         """إنشاء جلسة Telethon — تدعم StringSession وملف الجلسة"""
@@ -159,4 +226,17 @@ class TelegramCollector(BaseCollector):
         return total_new
 
     def collect(self) -> int:
-        return asyncio.run(self._collect_async())
+        total = asyncio.run(self._collect_async())
+        mode = "PUBLISH" if self.publish_enabled else "DRY-RUN (nothing written)"
+        self.logger.info(f"Telegram collector mode: {mode}")
+        self.logger.info(f"Accepted entries: {self.accepted_count}")
+        self.logger.info(
+            f"Redacted secret-like entries: {sum(self.redacted_counts.values())} "
+            f"{self.redacted_counts}"
+        )
+        if not self.publish_enabled:
+            self.logger.info(
+                "To publish after reviewing these counts, commit "
+                "collectors/telegram_publish.enabled."
+            )
+        return total

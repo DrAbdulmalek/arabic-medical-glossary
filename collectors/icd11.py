@@ -7,6 +7,7 @@ Register: https://icd.who.int/icdapi
 """
 
 import os
+import re
 import time
 from collectors.base import BaseCollector, TermEntry
 
@@ -110,11 +111,15 @@ class ICD11Collector(BaseCollector):
 
                 for result in data.get("destinationEntities", []):
                     code = result.get("theCode", "")
+                    # WHO CC BY-ND 3.0 IGO: code, title and URI must stay together
+                    uri = result.get("id", "")
                     title = (
                         result.get("title", "").get("@value", "")
                         if isinstance(result.get("title"), dict)
                         else result.get("title", "")
                     )
+                    # Search titles carry <em class='found'> highlight markup
+                    title = re.sub(r"<[^>]+>", "", title).strip()
                     definition = (
                         result.get("definition", "").get("@value", "")
                         if isinstance(result.get("definition"), dict)
@@ -124,9 +129,16 @@ class ICD11Collector(BaseCollector):
                     if not code or not title:
                         continue
 
+                    attribution = f"ICD-11 MMS Code: {code}"
+                    if uri:
+                        attribution += f" — {uri}"
                     entry = TermEntry(
                         term=title,
-                        definition=definition or f"ICD-11 MMS Code: {code}",
+                        definition=(
+                            f"{definition} [{attribution}]"
+                            if definition
+                            else attribution
+                        ),
                         source="ICD-11",
                         language="en",
                         confidence=0.94,

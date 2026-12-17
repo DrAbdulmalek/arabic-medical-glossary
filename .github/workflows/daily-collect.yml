@@ -1,3 +1,6 @@
+permissions:
+  contents: write
+
 name: Daily Glossary Collection
 
 on:
@@ -13,19 +16,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source:
-          - mesh
-          - wikidata
-          - icd10
-          - hcpcs
-          - rxnorm
+        include:
+          - source: mesh
+            file: mesh.json
+          - source: wikidata
+            file: wikidata.json
+          - source: icd10
+            file: icd-10-cm.json
+          - source: hcpcs
+            file: hcpcs.json
+          - source: rxnorm
+            file: rxnorm.json
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          lfs: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -36,9 +46,17 @@ jobs:
       - name: Collect from ${{ matrix.source }}
         run: python -m collectors.${{ matrix.source }}_run
 
+      - name: Upload source data
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-data-${{ matrix.source }}
+          path: data/sources/${{ matrix.file }}
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Upload artifacts on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.source }}-error-logs
           path: data/logs/
@@ -50,14 +68,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [icd11, loinc, umls, snomed]
+        include:
+          - source: icd11
+            file: icd-11.json
+          - source: loinc
+            file: loinc.json
+          - source: umls
+            file: umls.json
+          - source: snomed
+            file: snomed_ct.json
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          lfs: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -76,9 +104,17 @@ jobs:
           UMLS_API_KEY: ${{ secrets.UMLS_API_KEY }}
         run: python -m collectors.${{ matrix.source }}_run
 
+      - name: Upload source data
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-data-${{ matrix.source }}
+          path: data/sources/${{ matrix.file }}
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Upload artifacts on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.source }}-error-logs
           path: data/logs/
@@ -90,14 +126,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [atc, ichi, icf, custom_glossaries]
+        include:
+          - source: atc
+            file: atc.json
+          - source: ichi
+            file: ichi.json
+          - source: icf
+            file: icf.json
+          - source: custom_glossaries
+            file: customglossaries.json
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          lfs: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -108,9 +154,17 @@ jobs:
       - name: Collect from ${{ matrix.source }}
         run: python -m collectors.${{ matrix.source }}_run
 
+      - name: Upload source data
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-data-${{ matrix.source }}
+          path: data/sources/${{ matrix.file }}
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Upload artifacts on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.source }}-error-logs
           path: data/logs/
@@ -122,7 +176,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          lfs: true
 
       - name: Guard — skip when Telegram secrets are absent
         id: guard
@@ -137,7 +193,7 @@ jobs:
 
       - name: Setup Python
         if: steps.guard.outputs.skip != 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -161,17 +217,39 @@ jobs:
           TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
         run: python -m collectors.telegram_run
 
+      - name: Upload source data
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-data-telegram
+          path: data/sources/telegram_channel.json
+          if-no-files-found: ignore
+          retention-days: 3
+
   merge-and-push:
     runs-on: ubuntu-latest
-    needs: [collect, collect-auth, collect-file-based]
+    needs: [collect, collect-auth, collect-file-based, collect-telegram]
     if: always()
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      # Collect jobs run on separate runners; without this download their
+      # data/sources/*.json outputs are discarded and the merge only ever
+      # sees files already committed to the repo.
+      - name: Download source data
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: source-data-*
+          path: data/sources
+          merge-multiple: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'

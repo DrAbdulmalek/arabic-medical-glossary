@@ -58,8 +58,9 @@ class LOINCCollector(BaseCollector):
 
         for code in common_codes:
             try:
-                url = f"{self.api_base}/CodeSystem/http://loinc.org/$lookup"
-                params = {"code": code, "_format": "json"}
+                # Documented FHIR form: /CodeSystem/$lookup?system=http://loinc.org&code=...
+                url = f"{self.api_base}/CodeSystem/$lookup"
+                params = {"system": "http://loinc.org", "code": code, "_format": "json"}
 
                 response = self.session.get(
                     url, params=params, auth=(self.username, self.password), timeout=30
@@ -80,17 +81,21 @@ class LOINCCollector(BaseCollector):
 
                 for param in parameter:
                     param_name = param.get("name", "")
-                    if param_name == "name":
+                    # FHIR $lookup: "name" is the CodeSystem name ("LOINC"
+                    # for every code), "display" is the concept name.
+                    # Preferring "name" made all 16 codes collapse into a
+                    # single term "LOINC" under the term+source hash.
+                    if param_name == "display":
                         name = param.get("valueString", "")
-                    elif param_name == "display":
-                        if not name:
-                            name = param.get("valueString", "")
                     elif param_name == "designation":
                         # يمكن أن يحتوي على تعريفات إضافية
                         pass
 
                 # جلب خصائص إضافية
                 properties = self._get_code_properties(code)
+
+                if not name:
+                    name = f"LOINC {code}"
 
                 if name:
                     entry = TermEntry(
@@ -118,8 +123,13 @@ class LOINCCollector(BaseCollector):
     def _get_code_properties(self, code: str) -> dict:
         """جلب خصائص إضافية للكود"""
         try:
-            url = f"{self.api_base}/CodeSystem/http://loinc.org/$lookup"
-            params = {"code": code, "property": "*", "_format": "json"}
+            url = f"{self.api_base}/CodeSystem/$lookup"
+            params = {
+                "system": "http://loinc.org",
+                "code": code,
+                "property": "*",
+                "_format": "json",
+            }
 
             response = self.session.get(
                 url, params=params, auth=(self.username, self.password), timeout=30

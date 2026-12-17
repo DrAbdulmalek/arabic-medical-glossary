@@ -40,22 +40,25 @@ class HCPCSCollector(BaseCollector):
 
         for query in self.search_queries:
             try:
+                # بدون sf/df: الحقل "desc" غير صالح في هذه الواجهة
+                # ويجعلها تعيد صفر نتائج؛ الافتراضي يعيد [code, description]
                 params = {
                     "terms": query,
                     "maxList": 50,
-                    "sf": "code,desc",  # search fields
-                    "df": "code,desc",  # display fields
                 }
 
                 response = self.session.get(self.api_base, params=params, timeout=30)
                 response.raise_for_status()
                 data = response.json()
 
-                # البنية: [count, [codes], [descriptions], [...]]
-                codes = data[1] if len(data) > 1 else []
-                descriptions = data[2] if len(data) > 2 else []
+                # البنية: [count, [codes], null, [[code, desc], ...]]
+                # data[3] = صفوف العرض [code, desc] (data[2] دائماً null)
+                rows = data[3] if len(data) > 3 and data[3] else []
 
-                for code, desc in zip(codes, descriptions):
+                for row in rows:
+                    code = row[0] if len(row) > 0 else ""
+                    desc = row[1] if len(row) > 1 else ""
+
                     if not code or not desc:
                         continue
 

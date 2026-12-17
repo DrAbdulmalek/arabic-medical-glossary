@@ -687,8 +687,20 @@ class WaveEngine:
     # ── الإرسال ──
 
     async def send_copy(self, msg):
-        """نسخ (إعادة إرسال بلا ترويسة «مُعاد توجيهه»): telethon يعيد استخدام
-        الوسائط من كائن الرسالة مباشرة — أُثبت من مصدر telethon 1.46."""
+        """نسخ حقيقي: المستندات تُنزَّل ثم تُرفع من جديد، لأن إعادة استخدام
+        مرجع الوسائط خادمياً يجعل تيليجرام يعرض «لا يمكن عرض هذه الرسالة
+        بسبب انتهاك حقوق النشر» للمحتوى المحمي. النصوص والصور كما هي."""
+        if getattr(msg, "document", None):
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as td:
+                path = await self.client.download_media(msg, file=td)
+                if not path:
+                    raise RuntimeError("download_media returned nothing")
+                await self.client.send_file(
+                    self.target, path, caption=(msg.message or None)
+                )
+            return
         await self.client.send_message(self.target, msg)
 
     async def send_forward(self, msg):

@@ -541,6 +541,10 @@ class WaveEngine:
             if self.stop:
                 log.info("إيقاف مطلوب — حفظ التقدم قبل الخروج")
                 break
+            if getattr(self, "deadline", None) is not None and time.monotonic() > self.deadline:
+                log.info("بلغ الحد الزمني الإجمالي (%s د) — حفظ التقدم وخروج نظيف", self.args.max_minutes)
+                self.stop = True
+                break
             if min_dt is not None and getattr(msg, "date", None) and msg.date < min_dt:
                 state["last_msg_id"] = msg.id
                 self.progress._dirty = True
@@ -612,6 +616,7 @@ class WaveEngine:
     # ── التشغيل الكامل ──
 
     async def run(self, specs):
+        self.deadline = (time.monotonic() + self.args.max_minutes * 60) if getattr(self.args, "max_minutes", 0) else None
         self.target = await self.resolve_target(self.args.target)
         self.progress.data["target"] = self.args.target
         if getattr(self.args, "seed_seen", False):
@@ -867,6 +872,8 @@ def build_parser():
     p.add_argument("--from-date", default=None, help="تجاهل الرسائل الأقدم من تاريخ YYYY-MM-DD")
     p.add_argument("--max-per-source", type=int, default=0,
                    help="حد رسائل مهمة لكل مصدر في الدورة (0 = بلا حد)")
+    p.add_argument("--max-minutes", type=int, default=0,
+                   help="حد زمني إجمالي للتشغيل بالدقائق (0=بلا حد) — خروج نظيف وحفظ قبل مهلة GitHub Actions")
     p.add_argument("--source-budget-min", type=int, default=10,
                    help="ميزانية دقائق لكل مصدر في الدورة ثم الانتقال لغيره (0 = بلا ميزانية)")
     p.add_argument("--max-consecutive-errors", type=int, default=15,

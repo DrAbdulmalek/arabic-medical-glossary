@@ -98,6 +98,52 @@ def now_iso():
 ALLOWED_EXTS={'pdf','epub','docx','doc','zip','rar','7z','xlsx','xls','pptx','txt','md','csv','json','mobi','azw3','chm','djvu'}
 MAX_FILE_BYTES=500*1024*1024
 
+# ── إزالة التكرار عبر المصادر (قاعدة التدقيق 2026-12-17) ──
+# المفتاحان: معرّف مستند تيليجرام نفسه، و(اسم ملف مطبّع + حجم بالبايت).
+# الفهرس يُحفظ في tg_wave_seen.json بجانب ملف التقدم ويبقى عبر الاستئنافات،
+# فلا يُنسخ الكتاب نفسه من خمس قنوات خمس مرات إلى DrMalekDrive.
+def doc_dedup_keys(msg):
+    media = getattr(msg, "media", None)
+    doc = getattr(media, "document", None)
+    if doc is None:
+        return []
+    keys = []
+    if getattr(doc, "id", None):
+        keys.append(f"id:{doc.id}")
+    fname = ""
+    for a in getattr(doc, "attributes", []) or []:
+        fname = getattr(a, "file_name", "") or fname
+    size = getattr(doc, "size", 0) or 0
+    if fname and size:
+        norm = re.sub(r"[\s_\-]+", " ", fname.strip().lower())
+        keys.append(f"name:{norm}|{size}")
+    return keys
+
+class SeenIndex:
+    def __init__(self, path, dry_run=False):
+        self.path = Path(path)
+        self.dry_run = dry_run
+        self.seen = {}
+        if self.path.exists():
+            try:
+                loaded = json.loads(self.path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    self.seen = loaded
+            except (json.JSONDecodeError, OSError) as exc:
+                log.warning("تعذر قراءة فهرس التكرار %s (%s) — يبدأ فارغاً", self.path, exc)
+    def find(self, keys):
+        for k in keys:
+            if k in self.seen:
+                return self.seen[k]
+        return None
+    def add(self, keys, where):
+        for k in keys:
+            self.seen.setdefault(k, where)
+        if not self.dry_run:
+            tmp = self.path.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(self.seen, ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, self.path)
+
 def classify_message(msg, include_images=False, min_text_chars=15, max_file_bytes=MAX_FILE_BYTES, allowed_exts=ALLOWED_EXTS):
     """يصنّف رسالة واحدة وفق قاعدة «مهم/غير مهم» الموثقة في الأرشيف.
 
@@ -363,6 +409,7 @@ class WaveEngine:
     def __init__(self, client, args, progress):
         self.client = client
         self.args = args
+        self.seen = SeenIndex(getattr(args, "seen", "tg_wave_seen.json"), dry_run=args.dry_run)
         self.progress = progress
         self.stop = False
         self.target = None
@@ -501,13 +548,22 @@ class WaveEngine:
             state["last_msg_id"] = msg.id
             self.progress.bump(state, "scanned")
             verdict = classify_message(msg, self.args.include_images, self.args.min_text_chars)
-            if verdict["keep"]:
+            dedup_keys = doc_dedup_keys(msg) if verdict["keep"] else []
+            first_seen = self.seen.find(dedup_keys) if dedup_keys else None
+            if verdict["keep"] and first_seen:
+                self.progress.bump(state, "skipped", "مكرر (نُسخ من مصدر آخر)")
+                log.info("تخطي مكرر #%s — سبق نسخه من %s", msg.id, first_seen)
+            elif verdict["keep"]:
                 self.progress.bump(state, "kept", verdict["reason"])
+                if self.args.dry_run and dedup_keys:
+                    self.seen.add(dedup_keys, f"{state.get('title') or spec.raw}#{msg.id}")
                 if not self.args.dry_run:
                     try:
                         ok = await self.send_one(msg)
                         if ok:
                             self.progress.bump(state, "sent")
+                            if dedup_keys:
+                                self.seen.add(dedup_keys, f"{state.get('title') or spec.raw}#{msg.id}")
                             consecutive_errors = 0
                             if self.args.delay:
                                 await asyncio.sleep(self.args.delay)
@@ -558,6 +614,14 @@ class WaveEngine:
     async def run(self, specs):
         self.target = await self.resolve_target(self.args.target)
         self.progress.data["target"] = self.args.target
+        if getattr(self.args, "seed_seen", False):
+            seeded = 0
+            async for tmsg in self.client.iter_messages(self.target):
+                keys = doc_dedup_keys(tmsg)
+                if keys and not self.seen.find(keys):
+                    self.seen.add(keys, f"DrMalekDrive#{tmsg.id}")
+                    seeded += 1
+            log.info("بُذر فهرس التكرار من القناة الهدف: %s ملفاً موجوداً أصلاً", seeded)
         me = await self.client.get_me()
         log.info("الحساب: %s (المعرّف %s) — الهدف: %s [%s]",
                  (getattr(me, "first_name", "") or "") + (" " + (me.last_name or "") if getattr(me, "last_name", None) else ""),
@@ -815,6 +879,8 @@ def build_parser():
     p.add_argument("--flood-sleep-threshold", type=int, default=120,
                    help="انتظار تلقائي صامت حتى هذا العدد من ثوان FloodWait")
     p.add_argument("--progress", default="tg_wave_progress.json", help="ملف التقدم (افتراضي tg_wave_progress.json)")
+    p.add_argument("--seen", default="tg_wave_seen.json", help="فهرس إزالة التكرار عبر المصادر (افتراضي tg_wave_seen.json)")
+    p.add_argument("--seed-seen", action="store_true", help="بذر فهرس التكرار من ملفات القناة الهدف قبل البدء (يمنع نسخ ما هو موجود أصلاً)")
     p.add_argument("--log", default="tg_wave.log", help="ملف السجل (افتراضي tg_wave.log)")
     return p
 

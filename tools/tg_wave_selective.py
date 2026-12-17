@@ -43,20 +43,46 @@ from pathlib import Path
 
 try:
     from telethon import TelegramClient, errors
-    from telethon.tl.functions.messages import CheckChatInviteRequest, ImportChatInviteRequest
+    from telethon.tl.functions.messages import (
+        CheckChatInviteRequest,
+        ImportChatInviteRequest,
+    )
     from telethon.tl.types import (
-        Channel, Chat, User, PeerChannel, PeerChat,
-        Message, MessageService, MessageEmpty,
-        MessageMediaDocument, MessageMediaPhoto, MessageMediaWebPage,
-        MessageMediaContact, MessageMediaDice, MessageMediaGame, MessageMediaGeo,
-        MessageMediaGeoLive, MessageMediaGiveaway, MessageMediaInvoice,
-        MessageMediaPaidMedia, MessageMediaPoll, MessageMediaStory,
-        MessageMediaUnsupported, MessageMediaVenue, MessageMediaEmpty,
-        DocumentAttributeAnimated, DocumentAttributeAudio, DocumentAttributeSticker,
-        DocumentAttributeVideo, Document,
+        Channel,
+        Chat,
+        User,
+        PeerChannel,
+        PeerChat,
+        Message,
+        MessageService,
+        MessageEmpty,
+        MessageMediaDocument,
+        MessageMediaPhoto,
+        MessageMediaWebPage,
+        MessageMediaContact,
+        MessageMediaDice,
+        MessageMediaGame,
+        MessageMediaGeo,
+        MessageMediaGeoLive,
+        MessageMediaGiveaway,
+        MessageMediaInvoice,
+        MessageMediaPaidMedia,
+        MessageMediaPoll,
+        MessageMediaStory,
+        MessageMediaUnsupported,
+        MessageMediaVenue,
+        MessageMediaEmpty,
+        DocumentAttributeAnimated,
+        DocumentAttributeAudio,
+        DocumentAttributeSticker,
+        DocumentAttributeVideo,
+        Document,
     )
 except ImportError:  # pragma: no cover - رسالة عربية واضحة
-    print("خطأ: مكتبة telethon غير مثبتة. ثبّتها بأمر: pip install \"telethon>=1.46\"", file=sys.stderr)
+    print(
+        'خطأ: مكتبة telethon غير مثبتة. ثبّتها بأمر: pip install "telethon>=1.46"',
+        file=sys.stderr,
+    )
     raise SystemExit(2)
 
 VERSION = "2.0"
@@ -90,13 +116,34 @@ SKIP_OTHER_MEDIA = (
 # أدوات مساعدة
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def now_iso():
     """طابع زمني محلي بصيغة ISO (بدون نطاق زمني طويل)."""
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
-ALLOWED_EXTS={'pdf','epub','docx','doc','zip','rar','7z','xlsx','xls','pptx','txt','md','csv','json','mobi','azw3','chm','djvu'}
-MAX_FILE_BYTES=500*1024*1024
+ALLOWED_EXTS = {
+    "pdf",
+    "epub",
+    "docx",
+    "doc",
+    "zip",
+    "rar",
+    "7z",
+    "xlsx",
+    "xls",
+    "pptx",
+    "txt",
+    "md",
+    "csv",
+    "json",
+    "mobi",
+    "azw3",
+    "chm",
+    "djvu",
+}
+MAX_FILE_BYTES = 500 * 1024 * 1024
+
 
 # ── إزالة التكرار عبر المصادر (قاعدة التدقيق 2026-12-17) ──
 # المفتاحان: معرّف مستند تيليجرام نفسه، و(اسم ملف مطبّع + حجم بالبايت).
@@ -119,6 +166,7 @@ def doc_dedup_keys(msg):
         keys.append(f"name:{norm}|{size}")
     return keys
 
+
 class SeenIndex:
     def __init__(self, path, dry_run=False):
         self.path = Path(path)
@@ -130,12 +178,16 @@ class SeenIndex:
                 if isinstance(loaded, dict):
                     self.seen = loaded
             except (json.JSONDecodeError, OSError) as exc:
-                log.warning("تعذر قراءة فهرس التكرار %s (%s) — يبدأ فارغاً", self.path, exc)
+                log.warning(
+                    "تعذر قراءة فهرس التكرار %s (%s) — يبدأ فارغاً", self.path, exc
+                )
+
     def find(self, keys):
         for k in keys:
             if k in self.seen:
                 return self.seen[k]
         return None
+
     def add(self, keys, where):
         for k in keys:
             self.seen.setdefault(k, where)
@@ -144,7 +196,14 @@ class SeenIndex:
             tmp.write_text(json.dumps(self.seen, ensure_ascii=False), encoding="utf-8")
             os.replace(tmp, self.path)
 
-def classify_message(msg, include_images=False, min_text_chars=15, max_file_bytes=MAX_FILE_BYTES, allowed_exts=ALLOWED_EXTS):
+
+def classify_message(
+    msg,
+    include_images=False,
+    min_text_chars=15,
+    max_file_bytes=MAX_FILE_BYTES,
+    allowed_exts=ALLOWED_EXTS,
+):
     """يصنّف رسالة واحدة وفق قاعدة «مهم/غير مهم» الموثقة في الأرشيف.
 
     المطلوب: نصوص وكتب وملفات، دون الفيديو والصوتيات (والصور افتراضياً —
@@ -157,100 +216,203 @@ def classify_message(msg, include_images=False, min_text_chars=15, max_file_byte
 
     # رسائل خدمية/فارغة
     if isinstance(msg, (MessageService, MessageEmpty)):
-        return {"keep": False, "reason": "رسالة خدمية/فارغة", "category": "service",
-                "text": text, "has_url": has_url}
+        return {
+            "keep": False,
+            "reason": "رسالة خدمية/فارغة",
+            "category": "service",
+            "text": text,
+            "has_url": has_url,
+        }
 
     media = getattr(msg, "media", None)
 
     # معاينة ويب: تُعامل كنص/رابط (يُعاد إرسال النص والمعاينة)
     if isinstance(media, MessageMediaWebPage):
         if len(text.strip()) >= min_text_chars or has_url:
-            return {"keep": True, "reason": "رابط/نص مع معاينة", "category": "link",
-                    "text": text, "has_url": True}
-        return {"keep": False, "reason": "نص قصير/غير مهم", "category": "short_text",
-                "text": text, "has_url": has_url}
+            return {
+                "keep": True,
+                "reason": "رابط/نص مع معاينة",
+                "category": "link",
+                "text": text,
+                "has_url": True,
+            }
+        return {
+            "keep": False,
+            "reason": "نص قصير/غير مهم",
+            "category": "short_text",
+            "text": text,
+            "has_url": has_url,
+        }
 
-    if isinstance(media, MessageMediaDocument) and isinstance(getattr(media, "document", None), Document):
+    if isinstance(media, MessageMediaDocument) and isinstance(
+        getattr(media, "document", None), Document
+    ):
         attrs = getattr(media.document, "attributes", []) or []
         mime = (getattr(media.document, "mime_type", "") or "").lower()
         if any(isinstance(a, DocumentAttributeAnimated) for a in attrs):
-            return {"keep": False, "reason": "صورة متحركة (GIF)", "category": "gif",
-                    "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": "صورة متحركة (GIF)",
+                "category": "gif",
+                "text": text,
+                "has_url": has_url,
+            }
         if any(isinstance(a, DocumentAttributeSticker) for a in attrs):
-            return {"keep": False, "reason": "ملصق", "category": "sticker",
-                    "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": "ملصق",
+                "category": "sticker",
+                "text": text,
+                "has_url": has_url,
+            }
         for a in attrs:
             if isinstance(a, DocumentAttributeVideo):
                 # التعديل الموثق في الأرشيف: لا يوجد MessageMediaRound في telethon 1.46؛
                 # الفيديو الدائري يُكشف عبر DocumentAttributeVideo.round_message
                 if getattr(a, "round_message", False):
-                    return {"keep": False, "reason": "فيديو دائري", "category": "round_video",
-                            "text": text, "has_url": has_url}
-                return {"keep": False, "reason": "فيديو", "category": "video",
-                        "text": text, "has_url": has_url}
+                    return {
+                        "keep": False,
+                        "reason": "فيديو دائري",
+                        "category": "round_video",
+                        "text": text,
+                        "has_url": has_url,
+                    }
+                return {
+                    "keep": False,
+                    "reason": "فيديو",
+                    "category": "video",
+                    "text": text,
+                    "has_url": has_url,
+                }
         for a in attrs:
             if isinstance(a, DocumentAttributeAudio):
                 if getattr(a, "voice", False):
-                    return {"keep": False, "reason": "رسالة صوتية", "category": "voice",
-                            "text": text, "has_url": has_url}
-                return {"keep": False, "reason": "ملف صوتي", "category": "audio",
-                        "text": text, "has_url": has_url}
+                    return {
+                        "keep": False,
+                        "reason": "رسالة صوتية",
+                        "category": "voice",
+                        "text": text,
+                        "has_url": has_url,
+                    }
+                return {
+                    "keep": False,
+                    "reason": "ملف صوتي",
+                    "category": "audio",
+                    "text": text,
+                    "has_url": has_url,
+                }
         if mime.startswith("video/"):
-            return {"keep": False, "reason": "فيديو", "category": "video",
-                    "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": "فيديو",
+                "category": "video",
+                "text": text,
+                "has_url": has_url,
+            }
         if mime.startswith("audio/"):
-            return {"keep": False, "reason": "ملف صوتي", "category": "audio",
-                    "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": "ملف صوتي",
+                "category": "audio",
+                "text": text,
+                "has_url": has_url,
+            }
         # قواعد النسخ الانتقائي (تدقيق 2026-12-17): امتدادات كتب/بيانات فقط
         # وسقف حجم، حتى لا تُنسخ تطبيقات أو أرشيفات عملاقة
-        fname=""
+        fname = ""
         for a in attrs:
-            fname=getattr(a,"file_name","") or fname
-        ext=fname.rsplit(".",1)[-1].lower() if "." in fname else ""
+            fname = getattr(a, "file_name", "") or fname
+        ext = fname.rsplit(".", 1)[-1].lower() if "." in fname else ""
         if allowed_exts is not None and ext not in allowed_exts:
-            return {"keep": False, "reason": f"امتداد مستبعد ({ext or '?'})", "category": "ext_excluded",
-                    "text": text, "has_url": has_url}
-        size=getattr(media.document,"size",0) or 0
-        if max_file_bytes and size>max_file_bytes:
-            return {"keep": False, "reason": f"أكبر من السقف ({size//1048576}MB)", "category": "too_large",
-                    "text": text, "has_url": has_url}
-        return {"keep": True, "reason": "ملف/كتاب", "category": "document",
-                "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": f"امتداد مستبعد ({ext or '?'})",
+                "category": "ext_excluded",
+                "text": text,
+                "has_url": has_url,
+            }
+        size = getattr(media.document, "size", 0) or 0
+        if max_file_bytes and size > max_file_bytes:
+            return {
+                "keep": False,
+                "reason": f"أكبر من السقف ({size//1048576}MB)",
+                "category": "too_large",
+                "text": text,
+                "has_url": has_url,
+            }
+        return {
+            "keep": True,
+            "reason": "ملف/كتاب",
+            "category": "document",
+            "text": text,
+            "has_url": has_url,
+        }
 
     if isinstance(media, MessageMediaPhoto):
         if include_images:
-            return {"keep": True, "reason": "صورة", "category": "photo",
-                    "text": text, "has_url": has_url}
-        return {"keep": False, "reason": "صورة", "category": "photo",
-                "text": text, "has_url": has_url}
+            return {
+                "keep": True,
+                "reason": "صورة",
+                "category": "photo",
+                "text": text,
+                "has_url": has_url,
+            }
+        return {
+            "keep": False,
+            "reason": "صورة",
+            "category": "photo",
+            "text": text,
+            "has_url": has_url,
+        }
 
     for media_cls, reason in SKIP_OTHER_MEDIA:
         if isinstance(media, media_cls):
-            return {"keep": False, "reason": reason, "category": "other_media",
-                    "text": text, "has_url": has_url}
+            return {
+                "keep": False,
+                "reason": reason,
+                "category": "other_media",
+                "text": text,
+                "has_url": has_url,
+            }
 
     if media is None:
         # نص مجرد
         if len(text.strip()) >= min_text_chars or has_url:
-            return {"keep": True, "reason": "نص", "category": "text",
-                    "text": text, "has_url": has_url}
-        return {"keep": False, "reason": "نص قصير/غير مهم", "category": "short_text",
-                "text": text, "has_url": has_url}
+            return {
+                "keep": True,
+                "reason": "نص",
+                "category": "text",
+                "text": text,
+                "has_url": has_url,
+            }
+        return {
+            "keep": False,
+            "reason": "نص قصير/غير مهم",
+            "category": "short_text",
+            "text": text,
+            "has_url": has_url,
+        }
 
-    return {"keep": False, "reason": "وسائط غير معروفة", "category": "other_media",
-            "text": text, "has_url": has_url}
+    return {
+        "keep": False,
+        "reason": "وسائط غير معروفة",
+        "category": "other_media",
+        "text": text,
+        "has_url": has_url,
+    }
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ملف المصادر وملف التقدم
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 class SourceSpec:
     """سطر واحد في ملف المصادر."""
 
     def __init__(self, raw):
         self.raw = raw.strip()
-        self.kind = None      # username | invite | channel_id | group_id | c_link
+        self.kind = None  # username | invite | channel_id | group_id | c_link
         self.value = None
         self._parse()
 
@@ -319,11 +481,22 @@ class ProgressStore:
     def __init__(self, path, dry_run=False):
         self.path = Path(path)
         self.dry_run = dry_run
-        self.data = {"version": VERSION, "target": None, "updated_at": None,
-                     "heartbeat_at": None,
-                     "totals": {"scanned": 0, "kept": 0, "sent": 0, "skipped": 0,
-                                "errors": 0, "by_reason": {}},
-                     "sources": {}, "order": []}
+        self.data = {
+            "version": VERSION,
+            "target": None,
+            "updated_at": None,
+            "heartbeat_at": None,
+            "totals": {
+                "scanned": 0,
+                "kept": 0,
+                "sent": 0,
+                "skipped": 0,
+                "errors": 0,
+                "by_reason": {},
+            },
+            "sources": {},
+            "order": [],
+        }
         if self.path.exists():
             try:
                 loaded = json.loads(self.path.read_text(encoding="utf-8"))
@@ -331,16 +504,28 @@ class ProgressStore:
                     self.data.update(loaded)
                     self.data.setdefault("totals", {}).setdefault("by_reason", {})
             except (json.JSONDecodeError, OSError) as exc:
-                log.warning("تعذر قراءة ملف التقدم %s (%s) — يبدأ من الصفر", self.path, exc)
+                log.warning(
+                    "تعذر قراءة ملف التقدم %s (%s) — يبدأ من الصفر", self.path, exc
+                )
         self._dirty = False
         self._last_flush = 0.0
 
     def ensure(self, spec, title=None, kind=None):
         defaults = {
-            "status": "pending", "kind": kind or spec.kind, "title": title,
-            "last_msg_id": 0, "scanned": 0, "kept": 0, "sent": 0, "skipped": 0,
-            "errors": 0, "by_reason": {}, "started_at": None, "finished_at": None,
-            "paused_reason": None, "error": None,
+            "status": "pending",
+            "kind": kind or spec.kind,
+            "title": title,
+            "last_msg_id": 0,
+            "scanned": 0,
+            "kept": 0,
+            "sent": 0,
+            "skipped": 0,
+            "errors": 0,
+            "by_reason": {},
+            "started_at": None,
+            "finished_at": None,
+            "paused_reason": None,
+            "error": None,
         }
         st = self.data["sources"].setdefault(spec.raw, dict(defaults))
         # تطبيع الحقول إذا كان الملف بصيغة قديمة (مثل progress.json السابق)
@@ -370,8 +555,9 @@ class ProgressStore:
             return
         self.data["updated_at"] = now_iso()
         tmp = self.path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1),
-                       encoding="utf-8")
+        tmp.write_text(
+            json.dumps(self.data, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
         os.replace(tmp, self.path)
         self._dirty = False
         self._last_flush = time.monotonic()
@@ -379,17 +565,29 @@ class ProgressStore:
     def summary_lines(self):
         lines = []
         done = sum(1 for s in self.data["sources"].values() if s["status"] == "done")
-        in_prog = sum(1 for s in self.data["sources"].values() if s["status"] == "in_progress")
-        failed = sum(1 for s in self.data["sources"].values() if s["status"] == "failed")
-        skipped = sum(1 for s in self.data["sources"].values() if s["status"] == "skipped")
-        pending = sum(1 for s in self.data["sources"].values() if s["status"] == "pending")
-        lines.append(f"مصادر: {len(self.data['sources'])} — مكتملة {done}، "
-                     f"قيد التنفيذ {in_prog}، متعثرة {failed}، مستبعدة {skipped}، "
-                     f"بالانتظار {pending}")
+        in_prog = sum(
+            1 for s in self.data["sources"].values() if s["status"] == "in_progress"
+        )
+        failed = sum(
+            1 for s in self.data["sources"].values() if s["status"] == "failed"
+        )
+        skipped = sum(
+            1 for s in self.data["sources"].values() if s["status"] == "skipped"
+        )
+        pending = sum(
+            1 for s in self.data["sources"].values() if s["status"] == "pending"
+        )
+        lines.append(
+            f"مصادر: {len(self.data['sources'])} — مكتملة {done}، "
+            f"قيد التنفيذ {in_prog}، متعثرة {failed}، مستبعدة {skipped}، "
+            f"بالانتظار {pending}"
+        )
         t = self.data["totals"]
-        lines.append(f"الإجمالي: فُحص {t.get('scanned', 0)}، مهم {t.get('kept', 0)}، "
-                     f"نُسخ فعلياً {t.get('sent', 0)}، استُبعد {t.get('skipped', 0)}، "
-                     f"أخطاء {t.get('errors', 0)}")
+        lines.append(
+            f"الإجمالي: فُحص {t.get('scanned', 0)}، مهم {t.get('kept', 0)}، "
+            f"نُسخ فعلياً {t.get('sent', 0)}، استُبعد {t.get('skipped', 0)}، "
+            f"أخطاء {t.get('errors', 0)}"
+        )
         reasons = t.get("by_reason", {})
         if reasons:
             top = sorted(reasons.items(), key=lambda kv: -kv[1])[:8]
@@ -401,6 +599,7 @@ class ProgressStore:
 # المحرك
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 class StopRun(Exception):
     """خطأ قاتل في الهدف (مثلاً لا صلاحية كتابة) — توقف كامل بعد الحفظ."""
 
@@ -409,7 +608,9 @@ class WaveEngine:
     def __init__(self, client, args, progress):
         self.client = client
         self.args = args
-        self.seen = SeenIndex(getattr(args, "seen", "tg_wave_seen.json"), dry_run=args.dry_run)
+        self.seen = SeenIndex(
+            getattr(args, "seen", "tg_wave_seen.json"), dry_run=args.dry_run
+        )
         self.progress = progress
         self.stop = False
         self.target = None
@@ -422,7 +623,9 @@ class WaveEngine:
         if not s:
             raise StopRun("لم يُحدد الهدف (--target)")
         try:
-            ent = await self.client.get_entity(int(s) if re.fullmatch(r"-?\d+", s) else s)
+            ent = await self.client.get_entity(
+                int(s) if re.fullmatch(r"-?\d+", s) else s
+            )
         except (ValueError, TypeError):
             ent = await self.client.get_entity(s)
         if isinstance(ent, Channel) and ent.broadcast:
@@ -439,7 +642,10 @@ class WaveEngine:
         """يحوّل سطر المصادر إلى كيان تيليجرام، مع دعم روابط الدعوة الاختياري."""
         if spec.kind == "invite":
             if not self.args.join_via_links:
-                return None, "رابط دعوة خاص: مطلوب الانضمام أولاً أو تمرير --join-via-links"
+                return (
+                    None,
+                    "رابط دعوة خاص: مطلوب الانضمام أولاً أو تمرير --join-via-links",
+                )
             invite = await self.client(CheckChatInviteRequest(spec.value))
             if hasattr(invite, "chat") and invite.chat is not None:
                 return invite.chat, None
@@ -454,7 +660,11 @@ class WaveEngine:
 
     def kind_of(self, ent):
         if isinstance(ent, Channel):
-            return ("قناة", CHANNEL_RANK) if ent.broadcast else ("مجموعة نقاش", MEGAGROUP_RANK)
+            return (
+                ("قناة", CHANNEL_RANK)
+                if ent.broadcast
+                else ("مجموعة نقاش", MEGAGROUP_RANK)
+            )
         if isinstance(ent, Chat):
             return "مجموعة", GROUP_RANK
         return "مستخدم", 3
@@ -464,12 +674,14 @@ class WaveEngine:
         items = list(resolved)  # (spec, entity|None, err|None)
         if self.args.order == "file":
             return items
+
         def key(item):
             spec, ent, _err = item
             if ent is None:
                 return (9, 0)
             _kind, rank = self.kind_of(ent)
             return (rank, 0)
+
         return sorted(items, key=key)
 
     # ── الإرسال ──
@@ -480,7 +692,9 @@ class WaveEngine:
         await self.client.send_message(self.target, msg)
 
     async def send_forward(self, msg):
-        await self.client.forward_messages(self.target, msg.id, from_peer=self.target_peer_of(msg))
+        await self.client.forward_messages(
+            self.target, msg.id, from_peer=self.target_peer_of(msg)
+        )
 
     def target_peer_of(self, msg):
         return getattr(msg, "peer_id", None) or self.target
@@ -501,20 +715,29 @@ class WaveEngine:
                 if waits > 20:
                     raise
                 delay = int(getattr(exc, "seconds", 5) or 5) + 1
-                log.warning("انتظار مطلوب من الخادم %s ثانية (رسالة #%s)", delay, msg.id)
+                log.warning(
+                    "انتظار مطلوب من الخادم %s ثانية (رسالة #%s)", delay, msg.id
+                )
                 await asyncio.sleep(min(delay, 900))
                 self.progress.flush()
             except errors.FileReferenceExpiredError:
                 if refetched:
                     raise
                 refetched = True
-                fresh = await self.client.get_messages(self.target_peer_of(msg), ids=msg.id)
+                fresh = await self.client.get_messages(
+                    self.target_peer_of(msg), ids=msg.id
+                )
                 if fresh:
                     msg = fresh[0]
                 log.info("انتهت صلاحية مرجع الملف — أُعيد جلب الرسالة #%s", msg.id)
-            except (errors.ChatWriteForbiddenError, errors.UserBannedInChannelError,
-                    errors.BotGroupsBlockedError):
-                raise StopRun("لا صلاحية كتابة في القناة الهدف — أوقف التشغيل بعد الحفظ")
+            except (
+                errors.ChatWriteForbiddenError,
+                errors.UserBannedInChannelError,
+                errors.BotGroupsBlockedError,
+            ):
+                raise StopRun(
+                    "لا صلاحية كتابة في القناة الهدف — أوقف التشغيل بعد الحفظ"
+                )
 
     # ── معالجة مصدر واحد ──
 
@@ -531,18 +754,31 @@ class WaveEngine:
         min_dt = None
         if self.args.from_date:
             try:
-                min_dt = datetime.fromisoformat(self.args.from_date).replace(tzinfo=timezone.utc)
+                min_dt = datetime.fromisoformat(self.args.from_date).replace(
+                    tzinfo=timezone.utc
+                )
             except ValueError:
-                log.warning("تجاهل --from-date: صيغة غير صحيحة (%s)", self.args.from_date)
+                log.warning(
+                    "تجاهل --from-date: صيغة غير صحيحة (%s)", self.args.from_date
+                )
 
         async for msg in self.client.iter_messages(
-                entity, min_id=state.get("last_msg_id", 0) or 0,
-                reverse=True, wait_time=self.args.iter_wait):
+            entity,
+            min_id=state.get("last_msg_id", 0) or 0,
+            reverse=True,
+            wait_time=self.args.iter_wait,
+        ):
             if self.stop:
                 log.info("إيقاف مطلوب — حفظ التقدم قبل الخروج")
                 break
-            if getattr(self, "deadline", None) is not None and time.monotonic() > self.deadline:
-                log.info("بلغ الحد الزمني الإجمالي (%s د) — حفظ التقدم وخروج نظيف", self.args.max_minutes)
+            if (
+                getattr(self, "deadline", None) is not None
+                and time.monotonic() > self.deadline
+            ):
+                log.info(
+                    "بلغ الحد الزمني الإجمالي (%s د) — حفظ التقدم وخروج نظيف",
+                    self.args.max_minutes,
+                )
                 self.stop = True
                 break
             if min_dt is not None and getattr(msg, "date", None) and msg.date < min_dt:
@@ -551,7 +787,9 @@ class WaveEngine:
                 continue
             state["last_msg_id"] = msg.id
             self.progress.bump(state, "scanned")
-            verdict = classify_message(msg, self.args.include_images, self.args.min_text_chars)
+            verdict = classify_message(
+                msg, self.args.include_images, self.args.min_text_chars
+            )
             dedup_keys = doc_dedup_keys(msg) if verdict["keep"] else []
             first_seen = self.seen.find(dedup_keys) if dedup_keys else None
             if verdict["keep"] and first_seen:
@@ -560,14 +798,19 @@ class WaveEngine:
             elif verdict["keep"]:
                 self.progress.bump(state, "kept", verdict["reason"])
                 if self.args.dry_run and dedup_keys:
-                    self.seen.add(dedup_keys, f"{state.get('title') or spec.raw}#{msg.id}")
+                    self.seen.add(
+                        dedup_keys, f"{state.get('title') or spec.raw}#{msg.id}"
+                    )
                 if not self.args.dry_run:
                     try:
                         ok = await self.send_one(msg)
                         if ok:
                             self.progress.bump(state, "sent")
                             if dedup_keys:
-                                self.seen.add(dedup_keys, f"{state.get('title') or spec.raw}#{msg.id}")
+                                self.seen.add(
+                                    dedup_keys,
+                                    f"{state.get('title') or spec.raw}#{msg.id}",
+                                )
                             consecutive_errors = 0
                             if self.args.delay:
                                 await asyncio.sleep(self.args.delay)
@@ -582,25 +825,36 @@ class WaveEngine:
                         self.progress.bump(state, "errors")
                         state["error"] = f"{type(exc).__name__}: {exc}"
                         consecutive_errors += 1
-                        log.warning("خطأ RPC في مصدر %s رسالة #%s: %s",
-                                    state.get("title") or spec.raw, msg.id, exc)
+                        log.warning(
+                            "خطأ RPC في مصدر %s رسالة #%s: %s",
+                            state.get("title") or spec.raw,
+                            msg.id,
+                            exc,
+                        )
                         if consecutive_errors >= self.args.max_consecutive_errors:
                             state["paused_reason"] = (
-                                f"توقف مؤقت بعد {consecutive_errors} خطأ متتالياً — استئناف لاحق")
-                            log.warning("استبعاد مؤقت للمصدر %s بسبب تكرار الأخطاء", spec.raw)
+                                f"توقف مؤقت بعد {consecutive_errors} خطأ متتالياً — استئناف لاحق"
+                            )
+                            log.warning(
+                                "استبعاد مؤقت للمصدر %s بسبب تكرار الأخطاء", spec.raw
+                            )
                             break
             else:
                 self.progress.bump(state, "skipped", verdict["reason"])
 
             if budget_deadline is not None and time.monotonic() > budget_deadline:
                 state["paused_reason"] = (
-                    f"استُهلكت ميزانية الوقت لهذا المصدر ({self.args.source_budget_min} د) — يُستأنف لاحقاً")
+                    f"استُهلكت ميزانية الوقت لهذا المصدر ({self.args.source_budget_min} د) — يُستأنف لاحقاً"
+                )
                 log.info("انتقال إلى المصدر التالي: انتهت ميزانية وقت %s", spec.raw)
                 break
-            if self.args.max_per_source and \
-                    state.get("sent", 0) - sent_start >= self.args.max_per_source:
+            if (
+                self.args.max_per_source
+                and state.get("sent", 0) - sent_start >= self.args.max_per_source
+            ):
                 state["paused_reason"] = (
-                    f"بلغ حد الرسائل لهذا المصدر ({self.args.max_per_source}) — يُستأنف لاحقاً")
+                    f"بلغ حد الرسائل لهذا المصدر ({self.args.max_per_source}) — يُستأنف لاحقاً"
+                )
                 break
             self.progress.flush()
 
@@ -616,7 +870,11 @@ class WaveEngine:
     # ── التشغيل الكامل ──
 
     async def run(self, specs):
-        self.deadline = (time.monotonic() + self.args.max_minutes * 60) if getattr(self.args, "max_minutes", 0) else None
+        self.deadline = (
+            (time.monotonic() + self.args.max_minutes * 60)
+            if getattr(self.args, "max_minutes", 0)
+            else None
+        )
         self.target = await self.resolve_target(self.args.target)
         self.progress.data["target"] = self.args.target
         if getattr(self.args, "seed_seen", False):
@@ -626,12 +884,18 @@ class WaveEngine:
                 if keys and not self.seen.find(keys):
                     self.seen.add(keys, f"DrMalekDrive#{tmsg.id}")
                     seeded += 1
-            log.info("بُذر فهرس التكرار من القناة الهدف: %s ملفاً موجوداً أصلاً", seeded)
+            log.info(
+                "بُذر فهرس التكرار من القناة الهدف: %s ملفاً موجوداً أصلاً", seeded
+            )
         me = await self.client.get_me()
-        log.info("الحساب: %s (المعرّف %s) — الهدف: %s [%s]",
-                 (getattr(me, "first_name", "") or "") + (" " + (me.last_name or "") if getattr(me, "last_name", None) else ""),
-                 getattr(me, "id", "?"), self.target.title if hasattr(self.target, "title") else self.args.target,
-                 self.target_kind)
+        log.info(
+            "الحساب: %s (المعرّف %s) — الهدف: %s [%s]",
+            (getattr(me, "first_name", "") or "")
+            + (" " + (me.last_name or "") if getattr(me, "last_name", None) else ""),
+            getattr(me, "id", "?"),
+            self.target.title if hasattr(self.target, "title") else self.args.target,
+            self.target_kind,
+        )
 
         resolved = []
         for spec in specs:
@@ -646,7 +910,10 @@ class WaveEngine:
             except (errors.InviteHashExpiredError, errors.InviteHashInvalidError):
                 ent, err = None, "رابط الدعوة منتهٍ أو غير صالح"
             except errors.UserAlreadyParticipantError:
-                ent, err = None, "الحساب عضو أصلاً — أعد المحاولة بعد تحديث الكاش أو استخدم المعرف الرقمي"
+                ent, err = (
+                    None,
+                    "الحساب عضو أصلاً — أعد المحاولة بعد تحديث الكاش أو استخدم المعرف الرقمي",
+                )
             except errors.RPCError as exc:
                 ent, err = None, f"{type(exc).__name__}: {exc}"
             if ent is None:
@@ -658,19 +925,29 @@ class WaveEngine:
                 continue
             kind, _ = self.kind_of(ent)
             if kind == "مستخدم" and not self.args.allow_users:
-                st = self.progress.ensure(spec, title=getattr(ent, "first_name", None), kind=kind)
+                st = self.progress.ensure(
+                    spec, title=getattr(ent, "first_name", None), kind=kind
+                )
                 st["status"] = "skipped"
-                st["error"] = "محادثة مستخدم فردي — مستبعدة افتراضياً (--allow-users لتضمينها)"
+                st["error"] = (
+                    "محادثة مستخدم فردي — مستبعدة افتراضياً (--allow-users لتضمينها)"
+                )
                 self.progress.flush()
                 continue
-            title = getattr(ent, "title", None) or getattr(ent, "username", None) or spec.raw
+            title = (
+                getattr(ent, "title", None)
+                or getattr(ent, "username", None)
+                or spec.raw
+            )
             self.progress.ensure(spec, title=title, kind=kind)
             resolved.append((spec, ent, None))
             log.info("حُلّ المصدر: %s → %s [%s]", spec.raw, title, kind)
             self.progress.flush()
 
         queue = self.plan_queue(resolved)
-        log.info("طابور الموجة: %d مصدراً (القنوات أولاً، مجموعات النقاش آخراً)", len(queue))
+        log.info(
+            "طابور الموجة: %d مصدراً (القنوات أولاً، مجموعات النقاش آخراً)", len(queue)
+        )
 
         for spec, ent, _err in queue:
             if self.stop:
@@ -678,7 +955,11 @@ class WaveEngine:
             state = self.progress.ensure(spec)
             if state["status"] == "done" and self.args.no_recheck:
                 continue
-            log.info("▶ بدء المصدر: %s [%s]", state.get("title") or spec.raw, state.get("kind"))
+            log.info(
+                "▶ بدء المصدر: %s [%s]",
+                state.get("title") or spec.raw,
+                state.get("kind"),
+            )
             try:
                 await self.run_source(spec, ent, state)
             except StopRun as exc:
@@ -686,16 +967,23 @@ class WaveEngine:
                 self.progress.flush(force=True)
                 return 2
             st = self.progress.data["sources"][spec.raw]
-            log.info("✔ انتهى المصدر %s: الحالة=%s فحص=%s مهم=%s نُسخ=%s استبعد=%s أخطاء=%s",
-                     st.get("title") or spec.raw, st["status"], st.get("scanned", 0),
-                     st.get("kept", 0), st.get("sent", 0), st.get("skipped", 0),
-                     st.get("errors", 0))
+            log.info(
+                "✔ انتهى المصدر %s: الحالة=%s فحص=%s مهم=%s نُسخ=%s استبعد=%s أخطاء=%s",
+                st.get("title") or spec.raw,
+                st["status"],
+                st.get("scanned", 0),
+                st.get("kept", 0),
+                st.get("sent", 0),
+                st.get("skipped", 0),
+                st.get("errors", 0),
+            )
         return 0
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # نبض المراقبة والإشارات
 # ─────────────────────────────────────────────────────────────────────────────
+
 
 async def heartbeat_loop(engine, interval):
     started = time.monotonic()
@@ -705,15 +993,22 @@ async def heartbeat_loop(engine, interval):
         engine.progress.flush(force=True)
         t = engine.progress.data["totals"]
         rate = t.get("scanned", 0) / max(1e-9, (time.monotonic() - started) / 60.0)
-        log.info("نبض: فحص=%s مهم=%s نُسخ=%s استبعد=%s أخطاء=%s (%.0f رسالة/دقيقة)",
-                 t.get("scanned", 0), t.get("kept", 0), t.get("sent", 0),
-                 t.get("skipped", 0), t.get("errors", 0), rate)
+        log.info(
+            "نبض: فحص=%s مهم=%s نُسخ=%s استبعد=%s أخطاء=%s (%.0f رسالة/دقيقة)",
+            t.get("scanned", 0),
+            t.get("kept", 0),
+            t.get("sent", 0),
+            t.get("skipped", 0),
+            t.get("errors", 0),
+            rate,
+        )
 
 
 def install_signal_handlers(engine):
     def handler(signum, _frame):
         engine.stop = True
         log.info("استُلمت إشارة %s — إيقاف نظيف بعد الرسالة الحالية", signum)
+
     for sig in (signal.SIGINT, signal.SIGTERM):
         try:
             signal.signal(sig, handler)
@@ -730,13 +1025,22 @@ def install_signal_handlers(engine):
 # الأوامر
 # ─────────────────────────────────────────────────────────────────────────────
 
+
 def build_client(args):
-    api_id = args.api_id or os.environ.get("TG_API_ID") or os.environ.get("TELEGRAM_API_ID")
-    api_hash = args.api_hash or os.environ.get("TG_API_HASH") or os.environ.get("TELEGRAM_API_HASH")
+    api_id = (
+        args.api_id or os.environ.get("TG_API_ID") or os.environ.get("TELEGRAM_API_ID")
+    )
+    api_hash = (
+        args.api_hash
+        or os.environ.get("TG_API_HASH")
+        or os.environ.get("TELEGRAM_API_HASH")
+    )
     if not api_id or not api_hash:
-        print("خطأ: يحتاج المحرك TG_API_ID وTG_API_HASH (متغيرات البيئة أو --api-id/--api-hash).\n"
-              "يؤخذان من my.telegram.org > API development tools. لا تلصقهما في أي محادثة.",
-              file=sys.stderr)
+        print(
+            "خطأ: يحتاج المحرك TG_API_ID وTG_API_HASH (متغيرات البيئة أو --api-id/--api-hash).\n"
+            "يؤخذان من my.telegram.org > API development tools. لا تلصقهما في أي محادثة.",
+            file=sys.stderr,
+        )
         raise SystemExit(2)
     proxy = None
     if args.proxy:
@@ -745,27 +1049,42 @@ def build_client(args):
     env_session = os.environ.get("TELEGRAM_SESSION")
     if env_session:
         from telethon.sessions import StringSession
+
         session = StringSession(env_session)
-    return TelegramClient(session, int(api_id), api_hash,
-                          connection_retries=args.conn_retries,
-                          retry_delay=args.retry_delay,
-                          request_retries=3,
-                          timeout=args.timeout,
-                          auto_reconnect=True,
-                          flood_sleep_threshold=args.flood_sleep_threshold,
-                          proxy=proxy), api_id, api_hash
+    return (
+        TelegramClient(
+            session,
+            int(api_id),
+            api_hash,
+            connection_retries=args.conn_retries,
+            retry_delay=args.retry_delay,
+            request_retries=3,
+            timeout=args.timeout,
+            auto_reconnect=True,
+            flood_sleep_threshold=args.flood_sleep_threshold,
+            proxy=proxy,
+        ),
+        api_id,
+        api_hash,
+    )
 
 
 def parse_proxy(url):
     """socks5://[user:pass@]host:port أو http://... — يتطلب pysocks."""
-    m = re.fullmatch(r"(socks5|socks4|http)://(?:([^:@]+)(?::([^@]+))?@)?([^:]+):(\d+)", url)
+    m = re.fullmatch(
+        r"(socks5|socks4|http)://(?:([^:@]+)(?::([^@]+))?@)?([^:]+):(\d+)", url
+    )
     if not m:
-        raise SystemExit("خطأ: صيغة --proxy غير صحيحة (مثال: socks5://user:pass@host:port)")
+        raise SystemExit(
+            "خطأ: صيغة --proxy غير صحيحة (مثال: socks5://user:pass@host:port)"
+        )
     scheme, user, pwd, host, port = m.groups()
     try:
         import socks  # noqa: F401
     except ImportError:
-        raise SystemExit("خطأ: بروكسي SOCKS/HTTP يتطلب حزمة pysocks: pip install pysocks")
+        raise SystemExit(
+            "خطأ: بروكسي SOCKS/HTTP يتطلب حزمة pysocks: pip install pysocks"
+        )
     kind = {"socks5": socks.SOCKS5, "socks4": socks.SOCKS4, "http": socks.HTTP}[scheme]
     return (kind, host, int(port), True, user, pwd)
 
@@ -774,9 +1093,12 @@ def setup_logging(args):
     handlers = [logging.StreamHandler(sys.stderr)]
     if args.log:
         handlers.append(logging.FileHandler(args.log, encoding="utf-8"))
-    logging.basicConfig(level=logging.INFO,
-                        format="%(asctime)s %(levelname)s %(message)s",
-                        datefmt="%Y-%m-%d %H:%M:%S", handlers=handlers)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        handlers=handlers,
+    )
     logging.getLogger("telethon").setLevel(logging.INFO)
 
 
@@ -786,9 +1108,17 @@ async def cmd_login(args):
     if not await client.is_user_authorized():
         await client.start()  # يطلب الرقم والرمز وكلمة 2FA تفاعلياً في الطرفية فقط
     me = await client.get_me()
-    name = " ".join(x for x in [getattr(me, "first_name", None), getattr(me, "last_name", None)] if x)
-    log.info("تم تسجيل الدخول: %s (@%s)", name, getattr(me, "username", None) or "بلا معرف")
-    log.info("الجلسة محفوظة محلياً في: %s — لا تنسخها ولا ترفعها إلى أي مكان", args.session)
+    name = " ".join(
+        x
+        for x in [getattr(me, "first_name", None), getattr(me, "last_name", None)]
+        if x
+    )
+    log.info(
+        "تم تسجيل الدخول: %s (@%s)", name, getattr(me, "username", None) or "بلا معرف"
+    )
+    log.info(
+        "الجلسة محفوظة محلياً في: %s — لا تنسخها ولا ترفعها إلى أي مكان", args.session
+    )
     await client.disconnect()
 
 
@@ -808,8 +1138,10 @@ async def cmd_run(args):
     try:
         await client.connect()
         if not await client.is_user_authorized():
-            print("الجلسة غير مصرحة — شغّل --login أولاً (أو الجلسة أُلغيت من تيليجرام).",
-                  file=sys.stderr)
+            print(
+                "الجلسة غير مصرحة — شغّل --login أولاً (أو الجلسة أُلغيت من تيليجرام).",
+                file=sys.stderr,
+            )
             raise SystemExit(2)
         hb_task = asyncio.create_task(heartbeat_loop(engine, args.heartbeat))
         code = await engine.run(specs)
@@ -830,16 +1162,30 @@ def cmd_status(args):
         print("لا توجد بيانات تقدم بعد في", args.progress)
         return
     print("الهدف:", progress.data.get("target"))
-    print("آخر تحديث:", progress.data.get("updated_at"), "| آخر نبض:", progress.data.get("heartbeat_at"))
+    print(
+        "آخر تحديث:",
+        progress.data.get("updated_at"),
+        "| آخر نبض:",
+        progress.data.get("heartbeat_at"),
+    )
     for line in progress.summary_lines():
         print(line)
-    rows = sorted(progress.data["sources"].items(),
-                  key=lambda kv: {"in_progress": 0, "pending": 1, "done": 2,
-                                  "failed": 3, "skipped": 4}.get(kv[1]["status"], 5))
+    rows = sorted(
+        progress.data["sources"].items(),
+        key=lambda kv: {
+            "in_progress": 0,
+            "pending": 1,
+            "done": 2,
+            "failed": 3,
+            "skipped": 4,
+        }.get(kv[1]["status"], 5),
+    )
     print(f"{'الحالة':<12} {'نُسخ':>6} {'مهم':>6} {'فحص':>7}  المصدر")
     for raw, st in rows[:40]:
-        print(f"{st['status']:<12} {st.get('sent', 0):>6} {st.get('kept', 0):>6} "
-              f"{st.get('scanned', 0):>7}  {st.get('title') or raw}")
+        print(
+            f"{st['status']:<12} {st.get('sent', 0):>6} {st.get('kept', 0):>6} "
+            f"{st.get('scanned', 0):>7}  {st.get('title') or raw}"
+        )
     if len(rows) > 40:
         print(f"... و{len(rows) - 40} مصدراً آخر (التفاصيل في {args.progress})")
 
@@ -848,52 +1194,142 @@ def build_parser():
     p = argparse.ArgumentParser(
         prog="tg_wave.py",
         description="محرك نسخ محتوى قنوات تيليجرام (نصوص وكتب وملفات بلا فيديو/صوتيات) إلى قناة خاصة، قابل للاستئناف.",
-        formatter_class=argparse.RawDescriptionHelpFormatter)
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     p.add_argument("--version", action="version", version=f"tg_wave {VERSION}")
-    p.add_argument("--sources", help="ملف المصادر: سطر لكل قناة/مجموعة (@معرف أو رابط أو -100معرف)")
-    p.add_argument("--target", help="القناة الهدف: المعرّف الرقمي -100… (مثل DrMalekDrive بعد صارت خاصة)")
-    p.add_argument("--login", action="store_true", help="تسجيل دخول تفاعلي واحد ثم خروج (في الطرفية، لا في محادثة)")
+    p.add_argument(
+        "--sources", help="ملف المصادر: سطر لكل قناة/مجموعة (@معرف أو رابط أو -100معرف)"
+    )
+    p.add_argument(
+        "--target",
+        help="القناة الهدف: المعرّف الرقمي -100… (مثل DrMalekDrive بعد صارت خاصة)",
+    )
+    p.add_argument(
+        "--login",
+        action="store_true",
+        help="تسجيل دخول تفاعلي واحد ثم خروج (في الطرفية، لا في محادثة)",
+    )
     p.add_argument("--status", action="store_true", help="عرض ملخص التقدم ثم خروج")
-    p.add_argument("--dry-run", action="store_true", help="فحص وتصنيف بلا إرسال (لا يعدّل ملف التقدم)")
-    p.add_argument("--session", default="drmalek_drive.session",
-                   help="ملف الجلسة المحلي (افتراضي: drmalek_drive.session)")
+    p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="فحص وتصنيف بلا إرسال (لا يعدّل ملف التقدم)",
+    )
+    p.add_argument(
+        "--session",
+        default="drmalek_drive.session",
+        help="ملف الجلسة المحلي (افتراضي: drmalek_drive.session)",
+    )
     p.add_argument("--api-id", default=None, help=argparse.SUPPRESS)
     p.add_argument("--api-hash", default=None, help=argparse.SUPPRESS)
-    p.add_argument("--proxy", default=None, help="بروكسي اختياري socks5://user:pass@host:port أو http://…")
-    p.add_argument("--mode", choices=["copy", "forward"], default="copy",
-                   help="copy=إعادة إرسال بلا ترويسة التوجيه (افتراضي)، forward=توجيه يُظهر المصدر")
-    p.add_argument("--include-images", action="store_true",
-                   help="تضمين الصور (افتراضياً مستبعدة لأن الطلب نصوص/كتب/ملفات بلا فيديو وصوتيات)")
-    p.add_argument("--allow-users", action="store_true", help="تضمين محادثات الأفراد (مستبعدة افتراضياً)")
-    p.add_argument("--join-via-links", action="store_true",
-                   help="الانضمام تلقائياً عبر روابط الدعوة الخاصة الموجودة في ملف المصادر")
-    p.add_argument("--min-text-chars", type=int, default=15,
-                   help="أقل طول لنص بلا رابط حتى يعد مهماً (افتراضي 15)")
-    p.add_argument("--from-date", default=None, help="تجاهل الرسائل الأقدم من تاريخ YYYY-MM-DD")
-    p.add_argument("--max-per-source", type=int, default=0,
-                   help="حد رسائل مهمة لكل مصدر في الدورة (0 = بلا حد)")
-    p.add_argument("--max-minutes", type=int, default=0,
-                   help="حد زمني إجمالي للتشغيل بالدقائق (0=بلا حد) — خروج نظيف وحفظ قبل مهلة GitHub Actions")
-    p.add_argument("--source-budget-min", type=int, default=10,
-                   help="ميزانية دقائق لكل مصدر في الدورة ثم الانتقال لغيره (0 = بلا ميزانية)")
-    p.add_argument("--max-consecutive-errors", type=int, default=15,
-                   help="توقف مؤقت عن المصدر بعد هذا العدد من الأخطاء المتتالية")
-    p.add_argument("--order", choices=["kind", "file"], default="kind",
-                   help="ترتيب الطابور: kind=قنوات ثم مجموعات ثم نقاشات ضخمة (افتراضي) أو file=ترتيب الملف")
-    p.add_argument("--no-recheck", action="store_true",
-                   help="تجاهل المصادر المكتملة سابقاً (استئناف سريع بلا بحث عن رسائل جديدة)")
-    p.add_argument("--delay", type=float, default=1.2, help="مهلة ثوان بين الرسائل المرسلة")
-    p.add_argument("--iter-wait", type=float, default=0.2, help="مهلة بين دفعات جلب التاريخ")
-    p.add_argument("--heartbeat", type=int, default=60, help="فاصل النبض بالثوان (افتراضي 60)")
+    p.add_argument(
+        "--proxy",
+        default=None,
+        help="بروكسي اختياري socks5://user:pass@host:port أو http://…",
+    )
+    p.add_argument(
+        "--mode",
+        choices=["copy", "forward"],
+        default="copy",
+        help="copy=إعادة إرسال بلا ترويسة التوجيه (افتراضي)، forward=توجيه يُظهر المصدر",
+    )
+    p.add_argument(
+        "--include-images",
+        action="store_true",
+        help="تضمين الصور (افتراضياً مستبعدة لأن الطلب نصوص/كتب/ملفات بلا فيديو وصوتيات)",
+    )
+    p.add_argument(
+        "--allow-users",
+        action="store_true",
+        help="تضمين محادثات الأفراد (مستبعدة افتراضياً)",
+    )
+    p.add_argument(
+        "--join-via-links",
+        action="store_true",
+        help="الانضمام تلقائياً عبر روابط الدعوة الخاصة الموجودة في ملف المصادر",
+    )
+    p.add_argument(
+        "--min-text-chars",
+        type=int,
+        default=15,
+        help="أقل طول لنص بلا رابط حتى يعد مهماً (افتراضي 15)",
+    )
+    p.add_argument(
+        "--from-date", default=None, help="تجاهل الرسائل الأقدم من تاريخ YYYY-MM-DD"
+    )
+    p.add_argument(
+        "--max-per-source",
+        type=int,
+        default=0,
+        help="حد رسائل مهمة لكل مصدر في الدورة (0 = بلا حد)",
+    )
+    p.add_argument(
+        "--max-minutes",
+        type=int,
+        default=0,
+        help="حد زمني إجمالي للتشغيل بالدقائق (0=بلا حد) — خروج نظيف وحفظ قبل مهلة GitHub Actions",
+    )
+    p.add_argument(
+        "--source-budget-min",
+        type=int,
+        default=10,
+        help="ميزانية دقائق لكل مصدر في الدورة ثم الانتقال لغيره (0 = بلا ميزانية)",
+    )
+    p.add_argument(
+        "--max-consecutive-errors",
+        type=int,
+        default=15,
+        help="توقف مؤقت عن المصدر بعد هذا العدد من الأخطاء المتتالية",
+    )
+    p.add_argument(
+        "--order",
+        choices=["kind", "file"],
+        default="kind",
+        help="ترتيب الطابور: kind=قنوات ثم مجموعات ثم نقاشات ضخمة (افتراضي) أو file=ترتيب الملف",
+    )
+    p.add_argument(
+        "--no-recheck",
+        action="store_true",
+        help="تجاهل المصادر المكتملة سابقاً (استئناف سريع بلا بحث عن رسائل جديدة)",
+    )
+    p.add_argument(
+        "--delay", type=float, default=1.2, help="مهلة ثوان بين الرسائل المرسلة"
+    )
+    p.add_argument(
+        "--iter-wait", type=float, default=0.2, help="مهلة بين دفعات جلب التاريخ"
+    )
+    p.add_argument(
+        "--heartbeat", type=int, default=60, help="فاصل النبض بالثوان (افتراضي 60)"
+    )
     p.add_argument("--conn-retries", type=int, default=5, help="محاولات إعادة الاتصال")
-    p.add_argument("--retry-delay", type=int, default=3, help="مهلة بين محاولات الاتصال")
+    p.add_argument(
+        "--retry-delay", type=int, default=3, help="مهلة بين محاولات الاتصال"
+    )
     p.add_argument("--timeout", type=int, default=15, help="مهلة الشبكة بالثوان")
-    p.add_argument("--flood-sleep-threshold", type=int, default=120,
-                   help="انتظار تلقائي صامت حتى هذا العدد من ثوان FloodWait")
-    p.add_argument("--progress", default="tg_wave_progress.json", help="ملف التقدم (افتراضي tg_wave_progress.json)")
-    p.add_argument("--seen", default="tg_wave_seen.json", help="فهرس إزالة التكرار عبر المصادر (افتراضي tg_wave_seen.json)")
-    p.add_argument("--seed-seen", action="store_true", help="بذر فهرس التكرار من ملفات القناة الهدف قبل البدء (يمنع نسخ ما هو موجود أصلاً)")
-    p.add_argument("--log", default="tg_wave.log", help="ملف السجل (افتراضي tg_wave.log)")
+    p.add_argument(
+        "--flood-sleep-threshold",
+        type=int,
+        default=120,
+        help="انتظار تلقائي صامت حتى هذا العدد من ثوان FloodWait",
+    )
+    p.add_argument(
+        "--progress",
+        default="tg_wave_progress.json",
+        help="ملف التقدم (افتراضي tg_wave_progress.json)",
+    )
+    p.add_argument(
+        "--seen",
+        default="tg_wave_seen.json",
+        help="فهرس إزالة التكرار عبر المصادر (افتراضي tg_wave_seen.json)",
+    )
+    p.add_argument(
+        "--seed-seen",
+        action="store_true",
+        help="بذر فهرس التكرار من ملفات القناة الهدف قبل البدء (يمنع نسخ ما هو موجود أصلاً)",
+    )
+    p.add_argument(
+        "--log", default="tg_wave.log", help="ملف السجل (افتراضي tg_wave.log)"
+    )
     return p
 
 
@@ -906,8 +1342,10 @@ def main(argv=None):
     if args.login:
         return asyncio.run(cmd_login(args))
     if not args.sources or not args.target:
-        print("خطأ: --sources و--target مطلوبان للتشغيل (أو استخدم --login / --status / --dry-run معهما)",
-              file=sys.stderr)
+        print(
+            "خطأ: --sources و--target مطلوبان للتشغيل (أو استخدم --login / --status / --dry-run معهما)",
+            file=sys.stderr,
+        )
         return 2
     return asyncio.run(cmd_run(args))
 

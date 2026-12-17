@@ -8,6 +8,7 @@ collector: TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_SESSION.
 Fails loudly if any is missing; never prints secret values.
 Writes telegram_phase0_report.json and, in Actions, a step summary.
 """
+
 import asyncio
 import json
 import os
@@ -120,8 +121,11 @@ def write_outputs(report):
 
 
 async def main():
-    missing = [n for n in ("TELEGRAM_API_ID", "TELEGRAM_API_HASH", "TELEGRAM_SESSION")
-               if not os.environ.get(n)]
+    missing = [
+        n
+        for n in ("TELEGRAM_API_ID", "TELEGRAM_API_HASH", "TELEGRAM_SESSION")
+        if not os.environ.get(n)
+    ]
     if missing:
         print(f"Missing repository secrets: {', '.join(missing)}", file=sys.stderr)
         return 2
@@ -130,13 +134,19 @@ async def main():
     session = os.environ["TELEGRAM_SESSION"]
     report = []
     client = TelegramClient(
-        StringSession(session), api_id, api_hash,
-        connection_retries=3, request_retries=2, timeout=30,
+        StringSession(session),
+        api_id,
+        api_hash,
+        connection_retries=3,
+        request_retries=2,
+        timeout=30,
     )
     async with client:
         if not await client.is_user_authorized():
-            print("Telegram session is not authorized; refresh TELEGRAM_SESSION.",
-                  file=sys.stderr)
+            print(
+                "Telegram session is not authorized; refresh TELEGRAM_SESSION.",
+                file=sys.stderr,
+            )
             return 3
         for cid, title in PILOT.items():
             try:
@@ -144,10 +154,17 @@ async def main():
                     audit(client, cid, title), timeout=CHANNEL_TIMEOUT
                 )
             except Exception as e:  # keep going, record failure, still report
-                row = {"channel_id": cid, "title": title,
-                       "error": f"{type(e).__name__}: {e}"}
-            print(title, row.get("fetched", "ERR"),
-                  row.get("kinds", row.get("error")), flush=True)
+                row = {
+                    "channel_id": cid,
+                    "title": title,
+                    "error": f"{type(e).__name__}: {e}",
+                }
+            print(
+                title,
+                row.get("fetched", "ERR"),
+                row.get("kinds", row.get("error")),
+                flush=True,
+            )
             report.append(row)
             write_outputs(report)  # checkpoint after every channel
     ok = sum(1 for r in report if "error" not in r)

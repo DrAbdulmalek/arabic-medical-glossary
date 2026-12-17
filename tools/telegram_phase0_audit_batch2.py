@@ -8,6 +8,7 @@ collector: TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_SESSION.
 Fails loudly if any is missing; never prints secret values.
 Writes telegram_phase0_report_batch2.json and, in Actions, a step summary.
 """
+
 import asyncio
 import json
 import os
@@ -19,54 +20,54 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 PILOT = {
-    -1001736379300: 'Alif for Translation & Training',
-    -1001385309778: 'Arab Translators Assosiation',
-    -1003490854898: 'Bonjour Translation',
-    -1002089032353: 'CAT Tools Store',
-    -1001575528846: 'Home of CAT tools',
+    -1001736379300: "Alif for Translation & Training",
+    -1001385309778: "Arab Translators Assosiation",
+    -1003490854898: "Bonjour Translation",
+    -1002089032353: "CAT Tools Store",
+    -1001575528846: "Home of CAT tools",
     -1001439393966: 'Rush & Reach "Home of Linguists"',
-    -1001143784990: 'Translearner',
-    -1001135889451: 'Translearners',
-    -1001459563729: 'البحوث - الماجستير - الدكتوراه - الترقية - التصميم - الترجمة - البرمجة',
-    -1001205588094: 'الفهرس العربي لأدبيات علم الترجمة',
-    -1001527859422: 'اللغة العربية - جامعة حمص',
-    -1001940451025: 'ترجمة عملي',
-    -1001857316544: 'دليل المترجم',
-    -1001181665936: 'دهاليز الترجمة',
-    -1002228657373: 'رُكن تَرجَمة كُتب🍂',
-    -1001385109744: 'شرطة الترجمة | Translation Police',
-    -1001420859972: 'فن الترجمة',
-    -1001308092927: 'مصادر في الترجمة Ziad Farid',
-    -1001148549183: 'مكتبة لسان بغداد للترجمة',
-    -1001649696959: 'نحو وصرف وأخطاء شائعة للمترجمين',
-    -1002196551780: '🪑مقهى المترجم التفاعلي🪑',
-    -1001783397162: '🪑مقهى المترجم🪑',
-    -1001077219051: 'AOSPINE-IRAQ 🇮🇶🇮🇶',
-    -1001558895371: 'Dr Massoud MD. Study Group Orthopedic and Spine Surgery',
-    -1001927197663: 'Dr Zaky Ortho Group',
-    -1001391984105: 'Nile Hospital Ortho Dept.',
-    -1001474636625: 'Ortho question bank',
-    -1001122033399: 'Orthobooks_Homs',
-    -1001068831417: 'Orthopaedic',
-    -1001414347642: 'Orthopaedic Academy 🧑\u200d🎓',
-    -1001085448232: 'Orthopaedic Books',
-    -1001071108801: 'ORTHOPAEDIC SURGERY UPDATE',
-    -1001088502139: 'Orthopaedics Books Sharing',
-    -1001697632200: 'ORTHOPAEDICS HUBs',
-    -1001881128034: 'orthopedic books',
-    -1001643320484: 'Orthopedic books',
-    -1001113204556: 'Orthopedic Books and Questios',
-    -1001758853254: 'Orthopedic courses',
-    -1001414259811: 'Orthopedic in short notes',
-    -1001236868195: 'Orthopedic Surgery Learning',
-    -1001443801899: 'OrthoShare-5AO Orthopedics (orthopaedic) Textbooks &Texts',
-    -1001006552123: 'OʀᴛʜᴏBᴏX',
-    -1001005870615: 'OʀᴛʜᴏFɪʟᴇS',
-    -1001240453740: 'OʀᴛʜᴏPᴏLLs',
-    -1001012917973: 'OʀᴛʜᴏTᴀʟK',
-    -1002096256897: 'OʀᴛʜᴏVɪVᴀ',
-    -1001240679442: 'TLS ORTHOPAEDIC KNOWLEDGE BANK',
-    -1001852542431: 'Zaky Ortho',
+    -1001143784990: "Translearner",
+    -1001135889451: "Translearners",
+    -1001459563729: "البحوث - الماجستير - الدكتوراه - الترقية - التصميم - الترجمة - البرمجة",
+    -1001205588094: "الفهرس العربي لأدبيات علم الترجمة",
+    -1001527859422: "اللغة العربية - جامعة حمص",
+    -1001940451025: "ترجمة عملي",
+    -1001857316544: "دليل المترجم",
+    -1001181665936: "دهاليز الترجمة",
+    -1002228657373: "رُكن تَرجَمة كُتب🍂",
+    -1001385109744: "شرطة الترجمة | Translation Police",
+    -1001420859972: "فن الترجمة",
+    -1001308092927: "مصادر في الترجمة Ziad Farid",
+    -1001148549183: "مكتبة لسان بغداد للترجمة",
+    -1001649696959: "نحو وصرف وأخطاء شائعة للمترجمين",
+    -1002196551780: "🪑مقهى المترجم التفاعلي🪑",
+    -1001783397162: "🪑مقهى المترجم🪑",
+    -1001077219051: "AOSPINE-IRAQ 🇮🇶🇮🇶",
+    -1001558895371: "Dr Massoud MD. Study Group Orthopedic and Spine Surgery",
+    -1001927197663: "Dr Zaky Ortho Group",
+    -1001391984105: "Nile Hospital Ortho Dept.",
+    -1001474636625: "Ortho question bank",
+    -1001122033399: "Orthobooks_Homs",
+    -1001068831417: "Orthopaedic",
+    -1001414347642: "Orthopaedic Academy 🧑\u200d🎓",
+    -1001085448232: "Orthopaedic Books",
+    -1001071108801: "ORTHOPAEDIC SURGERY UPDATE",
+    -1001088502139: "Orthopaedics Books Sharing",
+    -1001697632200: "ORTHOPAEDICS HUBs",
+    -1001881128034: "orthopedic books",
+    -1001643320484: "Orthopedic books",
+    -1001113204556: "Orthopedic Books and Questios",
+    -1001758853254: "Orthopedic courses",
+    -1001414259811: "Orthopedic in short notes",
+    -1001236868195: "Orthopedic Surgery Learning",
+    -1001443801899: "OrthoShare-5AO Orthopedics (orthopaedic) Textbooks &Texts",
+    -1001006552123: "OʀᴛʜᴏBᴏX",
+    -1001005870615: "OʀᴛʜᴏFɪʟᴇS",
+    -1001240453740: "OʀᴛʜᴏPᴏLLs",
+    -1001012917973: "OʀᴛʜᴏTᴀʟK",
+    -1002096256897: "OʀᴛʜᴏVɪVᴀ",
+    -1001240679442: "TLS ORTHOPAEDIC KNOWLEDGE BANK",
+    -1001852542431: "Zaky Ortho",
 }
 LIMIT = 200
 CHANNEL_TIMEOUT = 180  # seconds per channel; partial report still written
@@ -158,8 +159,11 @@ def write_outputs(report):
 
 
 async def main():
-    missing = [n for n in ("TELEGRAM_API_ID", "TELEGRAM_API_HASH", "TELEGRAM_SESSION")
-               if not os.environ.get(n)]
+    missing = [
+        n
+        for n in ("TELEGRAM_API_ID", "TELEGRAM_API_HASH", "TELEGRAM_SESSION")
+        if not os.environ.get(n)
+    ]
     if missing:
         print(f"Missing repository secrets: {', '.join(missing)}", file=sys.stderr)
         return 2
@@ -168,13 +172,19 @@ async def main():
     session = os.environ["TELEGRAM_SESSION"]
     report = []
     client = TelegramClient(
-        StringSession(session), api_id, api_hash,
-        connection_retries=3, request_retries=2, timeout=30,
+        StringSession(session),
+        api_id,
+        api_hash,
+        connection_retries=3,
+        request_retries=2,
+        timeout=30,
     )
     async with client:
         if not await client.is_user_authorized():
-            print("Telegram session is not authorized; refresh TELEGRAM_SESSION.",
-                  file=sys.stderr)
+            print(
+                "Telegram session is not authorized; refresh TELEGRAM_SESSION.",
+                file=sys.stderr,
+            )
             return 3
         for cid, title in PILOT.items():
             try:
@@ -182,10 +192,17 @@ async def main():
                     audit(client, cid, title), timeout=CHANNEL_TIMEOUT
                 )
             except Exception as e:  # keep going, record failure, still report
-                row = {"channel_id": cid, "title": title,
-                       "error": f"{type(e).__name__}: {e}"}
-            print(title, row.get("fetched", "ERR"),
-                  row.get("kinds", row.get("error")), flush=True)
+                row = {
+                    "channel_id": cid,
+                    "title": title,
+                    "error": f"{type(e).__name__}: {e}",
+                }
+            print(
+                title,
+                row.get("fetched", "ERR"),
+                row.get("kinds", row.get("error")),
+                flush=True,
+            )
             report.append(row)
             write_outputs(report)  # checkpoint after every channel
     ok = sum(1 for r in report if "error" not in r)

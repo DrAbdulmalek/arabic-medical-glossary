@@ -3,6 +3,7 @@
 Reads tg_classify_glossary_pairs.jsonl, _grammar, _bilingual_text.
 Writes glossary_extracted.jsonl + .csv with provenance msg_id.
 """
+
 import csv
 import json
 import re
@@ -33,8 +34,14 @@ def main():
                 if key in seen:
                     continue
                 seen.add(key)
-                out.append({"term": term, "translation": trans,
-                            "class": cls, "msg_id": row.get("id")})
+                out.append(
+                    {
+                        "term": term,
+                        "translation": trans,
+                        "class": cls,
+                        "msg_id": row.get("id"),
+                    }
+                )
     with open("glossary_extracted.jsonl", "w", encoding="utf-8") as fh:
         for r in out:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")

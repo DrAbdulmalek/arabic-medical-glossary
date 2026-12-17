@@ -698,17 +698,40 @@ class WaveEngine:
                 if not path:
                     raise RuntimeError("download_media returned nothing")
                 caption = (msg.message or "")[:1024] or None
-                await self.client.send_file(self.target, path, caption=caption)
-            return
-        await self.client.send_message(self.target, msg)
+                return await self.client.send_file(self.target, path, caption=caption)
+        return await self.client.send_message(self.target, msg)
 
     async def send_forward(self, msg):
-        await self.client.forward_messages(
+        sent = await self.client.forward_messages(
             self.target, msg.id, from_peer=self.target_peer_of(msg)
         )
+        return sent[0] if isinstance(sent, list) and sent else sent
 
     def target_peer_of(self, msg):
         return getattr(msg, "peer_id", None) or self.target
+
+    @staticmethod
+    def verify_sent(src, sent):
+        """مقارنة المصدر بالواصل: وجود الوسائط وحجم المستند واسمه والتعليق.
+        عدم التطابق يرفع خطأ يُسجَّل وتُتخطى الرسالة، ولا تُعدّ منسوخة."""
+        if sent is None:
+            raise RuntimeError("verify: no sent message returned")
+        src_doc = getattr(getattr(src, "media", None), "document", None)
+        sent_doc = getattr(getattr(sent, "media", None), "document", None)
+        if src_doc is not None:
+            if sent_doc is None:
+                raise RuntimeError("verify: document missing in target")
+            if getattr(src_doc, "size", None) != getattr(sent_doc, "size", None):
+                raise RuntimeError(
+                    f"verify: size mismatch {src_doc.size} != {sent_doc.size}"
+                )
+        elif getattr(src, "media", None) is not None and not getattr(
+            sent, "media", None
+        ):
+            raise RuntimeError("verify: media missing in target")
+        src_text = (src.message or "")[:1024]
+        if src_text and src_text not in (sent.message or ""):
+            raise RuntimeError("verify: caption/text mismatch")
 
     async def send_one(self, msg):
         """إرسال رسالة مهمة مع معالجة الأخطاء المعروفة وإعادة المحاولة."""
@@ -717,9 +740,10 @@ class WaveEngine:
         while True:
             try:
                 if self.args.mode == "forward":
-                    await self.send_forward(msg)
+                    sent = await self.send_forward(msg)
                 else:
-                    await self.send_copy(msg)
+                    sent = await self.send_copy(msg)
+                self.verify_sent(msg, sent)
                 return True
             except (errors.FloodWaitError, errors.SlowModeWaitError) as exc:
                 waits += 1

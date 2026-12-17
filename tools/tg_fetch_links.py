@@ -23,7 +23,48 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 URL_RE = re.compile(r"https?://[^\s<>\")\]]+")
-SKIP_HOSTS = ("t.me", "telegram.me", "youtube.com", "youtu.be")
+SKIP_HOSTS = (
+    "t.me",
+    "telegram.me",
+    "youtube.com",
+    "youtu.be",
+    "twitter.com",
+    "facebook.com",
+    "instagram.com",
+    "whatsapp.com",
+    "zoom.us",
+    "play.google.com",
+    "apps.apple.com",
+    "itunes.apple.com",
+)
+FILE_EXTS = (
+    ".pdf",
+    ".epub",
+    ".docx",
+    ".doc",
+    ".zip",
+    ".rar",
+    ".7z",
+    ".xlsx",
+    ".xls",
+    ".pptx",
+    ".txt",
+    ".csv",
+    ".json",
+    ".mobi",
+    ".azw3",
+    ".chm",
+    ".djvu",
+    ".mdx",
+    ".mdd",
+)
+FILE_HOSTS = (
+    "drive.google.com",
+    "dropbox.com",
+    "mediafire.com",
+    "archive.org/download",
+    "cloud.freemdict.com",
+)
 MAX_BYTES = 500 * 1024 * 1024
 
 
@@ -78,11 +119,15 @@ async def main():
         scanned = acted = 0
         async for msg in client.iter_messages(target, limit=args.limit or None):
             scanned += 1
-            urls = [
-                u.rstrip(".,;")
-                for u in URL_RE.findall(msg.message or "")
-                if not any(h in urllib.parse.urlparse(u).netloc for h in SKIP_HOSTS)
-            ]
+            urls = []
+            for u in URL_RE.findall(msg.message or ""):
+                u = u.rstrip(".,;")
+                host = urllib.parse.urlparse(u).netloc
+                if any(h in host for h in SKIP_HOSTS):
+                    continue
+                path = urllib.parse.urlparse(u).path.lower()
+                if path.endswith(FILE_EXTS) or any(h in u for h in FILE_HOSTS):
+                    urls.append(u)
             if not urls:
                 continue
             if not args.execute:

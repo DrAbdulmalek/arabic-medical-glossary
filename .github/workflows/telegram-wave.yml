@@ -23,7 +23,7 @@ jobs:
           lfs: false
 
       - name: Restore wave state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             tg_wave_progress.json
@@ -52,7 +52,7 @@ jobs:
 
       - name: Save wave state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             tg_wave_progress.json

@@ -141,6 +141,8 @@ ALLOWED_EXTS = {
     "azw3",
     "chm",
     "djvu",
+    "mdx",
+    "mdd",
 }
 MAX_FILE_BYTES = 500 * 1024 * 1024
 

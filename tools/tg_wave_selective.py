@@ -697,9 +697,8 @@ class WaveEngine:
                 path = await self.client.download_media(msg, file=td)
                 if not path:
                     raise RuntimeError("download_media returned nothing")
-                await self.client.send_file(
-                    self.target, path, caption=(msg.message or None)
-                )
+                caption = (msg.message or "")[:1024] or None
+                await self.client.send_file(self.target, path, caption=caption)
             return
         await self.client.send_message(self.target, msg)
 
@@ -851,6 +850,27 @@ class WaveEngine:
                                 "استبعاد مؤقت للمصدر %s بسبب تكرار الأخطاء", spec.raw
                             )
                             break
+                    except (
+                        Exception
+                    ) as exc:  # noqa: BLE001 - رسالة واحدة لا تُسقط الموجة
+                        # أخطاء غير RPC من التنزيل/الرفع (شبكة، قرص،
+                        # download_media بلا نتيجة...) كانت تنهي التشغيل كله
+                        # بـexit 1. تُسجَّل وتُعدّ وتستمر الموجة.
+                        self.progress.bump(state, "errors")
+                        state["error"] = f"{type(exc).__name__}: {exc}"
+                        consecutive_errors += 1
+                        log.warning(
+                            "خطأ غير RPC في مصدر %s رسالة #%s: %s: %s",
+                            state.get("title") or spec.raw,
+                            msg.id,
+                            type(exc).__name__,
+                            exc,
+                        )
+                        if consecutive_errors >= self.args.max_consecutive_errors:
+                            state["paused_reason"] = (
+                                f"توقف مؤقت بعد {consecutive_errors} خطأ متتالياً — استئناف لاحق"
+                            )
+                            break
             else:
                 self.progress.bump(state, "skipped", verdict["reason"])
 
@@ -891,11 +911,18 @@ class WaveEngine:
         self.progress.data["target"] = self.args.target
         if getattr(self.args, "seed_seen", False):
             seeded = 0
-            async for tmsg in self.client.iter_messages(self.target):
-                keys = doc_dedup_keys(tmsg)
-                if keys and not self.seen.find(keys):
-                    self.seen.add(keys, f"DrMalekDrive#{tmsg.id}")
-                    seeded += 1
+            try:
+                async for tmsg in self.client.iter_messages(self.target):
+                    keys = doc_dedup_keys(tmsg)
+                    if keys and not self.seen.find(keys):
+                        self.seen.add(keys, f"DrMalekDrive#{tmsg.id}")
+                        seeded += 1
+            except Exception as exc:  # noqa: BLE001 - البذر تحسين لا شرط
+                log.warning(
+                    "تعذر إكمال بذر فهرس التكرار (%s: %s) — المتابعة بالفهرس المحفوظ",
+                    type(exc).__name__,
+                    exc,
+                )
             log.info(
                 "بُذر فهرس التكرار من القناة الهدف: %s ملفاً موجوداً أصلاً", seeded
             )
@@ -978,6 +1005,19 @@ class WaveEngine:
                 log.error("توقف كامل: %s", exc)
                 self.progress.flush(force=True)
                 return 2
+            except Exception as exc:  # noqa: BLE001 - مصدر واحد لا يُسقط الموجة
+                # مثال: خطأ أثناء iter_messages نفسه خارج معالجة الرسائل.
+                log.exception(
+                    "خطأ غير متوقع في المصدر %s — حفظ وتجاوز إلى التالي: %s",
+                    state.get("title") or spec.raw,
+                    exc,
+                )
+                state["status"] = "in_progress"
+                state["paused_reason"] = (
+                    f"خطأ غير متوقع {type(exc).__name__}: {exc} — يُستأنف لاحقاً"
+                )
+                state["error"] = f"{type(exc).__name__}: {exc}"
+                self.progress.flush(force=True)
             st = self.progress.data["sources"][spec.raw]
             log.info(
                 "✔ انتهى المصدر %s: الحالة=%s فحص=%s مهم=%s نُسخ=%s استبعد=%s أخطاء=%s",

@@ -144,7 +144,7 @@ ALLOWED_EXTS = {
     "mdx",
     "mdd",
 }
-MAX_FILE_BYTES = 500 * 1024 * 1024
+MAX_FILE_BYTES = 2 * 1024 * 1024 * 1024
 
 
 # ── إزالة التكرار عبر المصادر (قاعدة التدقيق 2026-12-17) ──
@@ -563,8 +563,8 @@ def download_link(url, dest_dir):
                 if not chunk:
                     break
                 size += len(chunk)
-                if size > 500 * 1024 * 1024:
-                    raise RuntimeError("link file exceeds 500MB cap")
+                if size > 2 * 1024 * 1024 * 1024:
+                    raise RuntimeError("link file exceeds 2GB cap")
                 fh.write(chunk)
     return path, size
 

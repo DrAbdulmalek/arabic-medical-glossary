@@ -65,7 +65,7 @@ FILE_HOSTS = (
     "archive.org/download",
     "cloud.freemdict.com",
 )
-MAX_BYTES = 500 * 1024 * 1024
+MAX_BYTES = 2 * 1024 * 1024 * 1024
 
 
 def log_event(record):

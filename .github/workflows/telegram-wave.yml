@@ -19,7 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: feat/telegram-phase0-audit
           lfs: false
 
       - name: Restore wave state
@@ -28,6 +27,8 @@ jobs:
           path: |
             tg_wave_progress.json
             tg_wave_seen.json
+            tg_wave_retry.jsonl
+            tg_wave_retry_results.jsonl
           key: tg-wave-state-${{ github.run_id }}
           restore-keys: tg-wave-state-
 
@@ -49,7 +50,7 @@ jobs:
             --sources tools/sources_selective.txt \
             --target -1003913901632 \
             --seed-seen \
-            --max-minutes 320 \
+            --max-minutes 300 \
             --progress tg_wave_progress.json
 
       - name: Save wave state
@@ -59,4 +60,6 @@ jobs:
           path: |
             tg_wave_progress.json
             tg_wave_seen.json
+            tg_wave_retry.jsonl
+            tg_wave_retry_results.jsonl
           key: tg-wave-state-${{ github.run_id }}

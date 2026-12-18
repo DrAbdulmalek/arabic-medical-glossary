@@ -569,6 +569,67 @@ def download_link(url, dest_dir):
     return path, size
 
 
+def parse_only_exts(value):
+    """يحول "mdx,mdd" إلى مجموعة امتدادات، أو None عند غياب الخيار."""
+    if not value:
+        return None
+    exts = {e.strip().lower().lstrip(".") for e in str(value).split(",") if e.strip()}
+    return exts or None
+
+
+def doc_ext(msg):
+    """امتداد اسم ملف المستند بحروف صغيرة، أو سلسلة فارغة."""
+    doc = getattr(getattr(msg, "media", None), "document", None)
+    fname = ""
+    for a in getattr(doc, "attributes", []) or []:
+        fname = getattr(a, "file_name", "") or fname
+    return fname.rsplit(".", 1)[-1].lower() if "." in fname else ""
+
+
+def load_retry_entries(path):
+    """يقرأ tg_wave_retry.jsonl ويعيد إدخالات فريدة (source, msg_id) بترتيب ظهورها.
+
+    الأسطر التالفة أو الناقصة تُتخطى ولا توقف إعادة المحاولة.
+    """
+    entries, seen_keys = [], set()
+    p = Path(path)
+    if not p.exists():
+        return entries
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+            source, msg_id = str(rec["source"]), int(rec["msg_id"])
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+            continue
+        if (source, msg_id) in seen_keys:
+            continue
+        seen_keys.add((source, msg_id))
+        entries.append({"source": source, "msg_id": msg_id, "title": rec.get("title")})
+    return entries
+
+
+def load_retry_done(path):
+    """(source, msg_id) التي انتهت بنجاح أو كُمكررة في محاولات سابقة."""
+    done = set()
+    p = Path(path)
+    if not p.exists():
+        return done
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if rec.get("status") in ("sent", "duplicate"):
+            try:
+                done.add((str(rec["source"]), int(rec["msg_id"])))
+            except (KeyError, TypeError, ValueError):
+                continue
+    return done
+
+
 class ProgressStore:
     """ملف تقدم (JSON) يُكتب ذرياً؛ نقطة الحفظ = last_msg_id لكل مصدر."""
 
@@ -889,14 +950,96 @@ class WaveEngine:
                     "لا صلاحية كتابة في القناة الهدف — أوقف التشغيل بعد الحفظ"
                 )
 
+    # ── إعادة محاولة الفاشل من سجل tg_wave_retry.jsonl ──
+
+    async def retry_failed(self):
+        """يعيد محاولة كل رسالة فاشلة مسجلة، مرة واحدة لكل إدخال فريد.
+
+        النتائج تُكتب في ملف نتائج منفصل ولا يُعدَّل سجل الفشل الأصلي؛
+        ما نجح أو تبيّن أنه مكرر لا يُعاد إرساله في تشغيل لاحق.
+        الرسالة كانت «مهمة» عند فشلها، فلا تُعاد عليها قواعد النص/الصور،
+        لكن تبقى قواعد الامتداد والسقف والفيديو/الصوت سارية.
+        """
+        retry_path = getattr(self.args, "retry_failed", None) or "tg_wave_retry.jsonl"
+        results_path = (
+            getattr(self.args, "retry_results", None) or "tg_wave_retry_results.jsonl"
+        )
+        entries = load_retry_entries(retry_path)
+        done = load_retry_done(results_path)
+        todo = [e for e in entries if (e["source"], e["msg_id"]) not in done]
+        log.info(
+            "إعادة المحاولة: %s إدخالاً فريداً في %s، %s منجز سابقاً، %s للتجربة الآن",
+            len(entries),
+            retry_path,
+            len(entries) - len(todo),
+            len(todo),
+        )
+        counts = {"sent": 0, "duplicate": 0, "still_failed": 0, "not_kept": 0}
+        entities = {}
+        for entry in todo:
+            if self.stop:
+                break
+            source, msg_id = entry["source"], entry["msg_id"]
+            result = {"source": source, "msg_id": msg_id, "title": entry.get("title")}
+            try:
+                if source not in entities:
+                    ent, err = await self.resolve_source(SourceSpec(source))
+                    if ent is None:
+                        raise RuntimeError(err or "تعذر حل المصدر")
+                    entities[source] = ent
+                found = await self.client.get_messages(entities[source], ids=[msg_id])
+                msg = found[0] if found else None
+                if msg is None:
+                    raise RuntimeError("الرسالة غير موجودة في المصدر")
+                verdict = classify_message(msg, include_images=True, min_text_chars=0)
+                if not verdict["keep"]:
+                    result.update(status="not_kept", reason=verdict["reason"])
+                    counts["not_kept"] += 1
+                else:
+                    keys = doc_dedup_keys(msg)
+                    first_seen = self.seen.find(keys) if keys else None
+                    if first_seen:
+                        result.update(status="duplicate", first_seen=first_seen)
+                        counts["duplicate"] += 1
+                    elif self.args.dry_run:
+                        result.update(status="would_retry")
+                    else:
+                        await self.send_one(msg)
+                        if keys:
+                            self.seen.add(keys, f"{source}#{msg_id}")
+                        result.update(status="sent")
+                        counts["sent"] += 1
+                        if self.args.delay:
+                            await asyncio.sleep(self.args.delay)
+            except StopRun:
+                raise
+            except Exception as exc:  # noqa: BLE001 - فشل رسالة لا يوقف الباقي
+                result.update(
+                    status="still_failed", error=f"{type(exc).__name__}: {exc}"
+                )
+                counts["still_failed"] += 1
+                log.warning("إعادة المحاولة فشلت مجدداً %s#%s: %s", source, msg_id, exc)
+            if not self.args.dry_run:
+                append_jsonl(results_path, result)
+            log.info("إعادة محاولة %s#%s: %s", source, msg_id, result["status"])
+        log.info("انتهت إعادة المحاولة: %s", counts)
+        return 0
+
     # ── معالجة مصدر واحد ──
 
     async def run_source(self, spec, entity, state):
         budget_deadline = None
         if self.args.source_budget_min:
             budget_deadline = time.monotonic() + self.args.source_budget_min * 60
-        state["status"] = "in_progress"
-        state["paused_reason"] = None
+        only_exts = parse_only_exts(getattr(self.args, "only_exts", None))
+        saved_state = (
+            {k: state.get(k) for k in ("status", "paused_reason", "finished_at")}
+            if only_exts
+            else None
+        )
+        if not only_exts:
+            state["status"] = "in_progress"
+            state["paused_reason"] = None
         if not state.get("started_at"):
             state["started_at"] = now_iso()
         sent_start = state.get("sent", 0)
@@ -914,7 +1057,9 @@ class WaveEngine:
 
         async for msg in self.client.iter_messages(
             entity,
-            min_id=state.get("last_msg_id", 0) or 0,
+            # إعادة مسح امتدادات محددة تبدأ من أول المصدر لالتقاط ما استُبعد
+            # قبل إضافتها لقائمة المسموح، دون المساس بنقطة حفظ التشغيل الرئيسي
+            min_id=0 if only_exts else (state.get("last_msg_id", 0) or 0),
             reverse=True,
             wait_time=self.args.iter_wait,
         ):
@@ -931,11 +1076,18 @@ class WaveEngine:
                 )
                 self.stop = True
                 break
-            if min_dt is not None and getattr(msg, "date", None) and msg.date < min_dt:
-                state["last_msg_id"] = msg.id
-                self.progress._dirty = True
+            if only_exts and doc_ext(msg) not in only_exts:
+                if budget_deadline is not None and time.monotonic() > budget_deadline:
+                    log.info("انتقال إلى المصدر التالي: انتهت ميزانية وقت %s", spec.raw)
+                    break
                 continue
-            state["last_msg_id"] = msg.id
+            if min_dt is not None and getattr(msg, "date", None) and msg.date < min_dt:
+                if not only_exts:
+                    state["last_msg_id"] = msg.id
+                    self.progress._dirty = True
+                continue
+            if not only_exts:
+                state["last_msg_id"] = msg.id
             self.progress.bump(state, "scanned")
             verdict = classify_message(
                 msg, self.args.include_images, self.args.min_text_chars
@@ -1047,7 +1199,9 @@ class WaveEngine:
                 break
             self.progress.flush()
 
-        if state["paused_reason"]:
+        if only_exts:
+            state.update(saved_state)  # إعادة المسح لا تغيّر حالة المصدر ولا نقطة حفظه
+        elif state.get("paused_reason"):
             state["status"] = "in_progress"
         elif self.stop:
             state["status"] = "in_progress"
@@ -1092,6 +1246,9 @@ class WaveEngine:
             self.target.title if hasattr(self.target, "title") else self.args.target,
             self.target_kind,
         )
+
+        if getattr(self.args, "retry_failed", None):
+            return await self.retry_failed()
 
         resolved = []
         for spec in specs:
@@ -1332,11 +1489,13 @@ async def cmd_login(args):
 
 
 async def cmd_run(args):
-    specs, errors = parse_sources(args.sources)
+    specs, errors = ([], [])
+    if args.sources:
+        specs, errors = parse_sources(args.sources)
     if errors:
         for e in errors:
             log.warning("سطر مصادر مرفوض: %s", e)
-    if not specs:
+    if not specs and not getattr(args, "retry_failed", None):
         print(f"خطأ: لا مصادر صالحة في {args.sources}", file=sys.stderr)
         raise SystemExit(2)
     client, _api_id, _api_hash = build_client(args)
@@ -1539,6 +1698,25 @@ def build_parser():
     p.add_argument(
         "--log", default="tg_wave.log", help="ملف السجل (افتراضي tg_wave.log)"
     )
+    p.add_argument(
+        "--retry-failed",
+        nargs="?",
+        const="tg_wave_retry.jsonl",
+        default=None,
+        metavar="FILE",
+        help="إعادة محاولة الرسائل الفاشلة من سجل JSONL (افتراضي tg_wave_retry.jsonl) ثم خروج؛ لا يحتاج --sources",
+    )
+    p.add_argument(
+        "--retry-results",
+        default="tg_wave_retry_results.jsonl",
+        help="ملف نتائج إعادة المحاولة (افتراضي tg_wave_retry_results.jsonl)",
+    )
+    p.add_argument(
+        "--only-exts",
+        default=None,
+        metavar="EXTS",
+        help="إعادة مسح المصادر من أولها لامتدادات محددة فقط مثل mdx,mdd، دون المساس بنقطة الحفظ أو حالة المصدر",
+    )
     return p
 
 
@@ -1550,9 +1728,9 @@ def main(argv=None):
         return 0
     if args.login:
         return asyncio.run(cmd_login(args))
-    if not args.sources or not args.target:
+    if not args.target or (not args.sources and not args.retry_failed):
         print(
-            "خطأ: --sources و--target مطلوبان للتشغيل (أو استخدم --login / --status / --dry-run معهما)",
+            "خطأ: --target مطلوب، و--sources مطلوب إلا مع --retry-failed (أو استخدم --login / --status)",
             file=sys.stderr,
         )
         return 2

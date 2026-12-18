@@ -28,3 +28,6 @@ glossary_session.session
 *~
 .DS_Store
 Thumbs.db
+# Channel-sourced telegram data stays private (owner policy 2026-12-18)
+glossaries/telegram_*
+data/sources/telegram_*

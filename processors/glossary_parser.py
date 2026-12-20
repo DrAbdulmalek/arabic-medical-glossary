@@ -15,7 +15,6 @@ c648d7dd4fe8a89662fba3e8f1f29fd302967649), with local changes:
 
 import re
 from typing import List
-from dataclasses import dataclass
 
 from collectors.base import TermEntry
 
@@ -48,7 +47,9 @@ def parse_glossary_from_text(text: str, source: str = "unknown") -> List[TermEnt
     return filtered
 
 
-def _entry(term: str, definition: str, source: str, confidence: float, pattern: str) -> TermEntry:
+def _entry(
+    term: str, definition: str, source: str, confidence: float, pattern: str
+) -> TermEntry:
     term = term.strip()
     definition = definition.strip()
     return TermEntry(

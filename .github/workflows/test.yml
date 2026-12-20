@@ -41,6 +41,7 @@ jobs:
   dictionary-safety:
     name: Dictionary import safety tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -52,6 +53,12 @@ jobs:
           python-version: "3.11"
       - name: Run metadata audit tests
         run: python -m unittest discover -s tests -p "test_archive_metadata_audit.py" -v
+      - name: Query public Archive.org item metadata
+        run: |
+          python scripts/archive_metadata_audit.py \
+            --manifest data/import-manifests/omni-medical-dictionaries-2026-12-20.json \
+            --output /tmp/archive-metadata-audit.json
+          python -c "import json; r=json.load(open('/tmp/archive-metadata-audit.json')); print(json.dumps(r['summary'], ensure_ascii=False)); [print(json.dumps({'dataset_id': x['dataset_id'], 'identifier': x.get('identifier'), 'status': x['status'], 'metadata': x.get('metadata', {}), 'rights_assessment': x['rights_assessment']}, ensure_ascii=False)) for x in r['datasets']]"
       - name: Run dry-run import safety tests
         run: python -m unittest discover -s tests -p "test_dictionary_import_dry_run.py" -v
       - name: Run synthetic parser integration tests

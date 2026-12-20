@@ -3,7 +3,9 @@
 >
 > نسخة الأرشيف الخارجي المؤرخة 2026-10-14 هي **نسخة استعادة تاريخية** وليست إعلاناً عن إيقاف المستودع الحالي. يجري توحيد العناصر المناسبة من `omni-medical-dictionaries` هنا تدريجياً، مع إبقاء المستودع المصدر دون حذف أو تعديل.
 >
-> لا تُنسخ ملفات القواميس أو الكتب أو البيانات المشتقة إلى هذا المستودع قبل التحقق من ترخيص كل مصدر على حدة. راجع `docs/OMNI_DICTIONARY_CONSOLIDATION.md` وسجل الجرد `data/import-manifests/omni-medical-dictionaries-2026-12-20.json`.
+> لا تُنسخ ملفات القواميس أو الكتب أو البيانات المشتقة إلى هذا المستودع قبل التحقق من ترخيص كل مصدر على حدة. راجع `docs/OMNI_DICTIONARY_CONSOLIDATION.md` و`docs/OMNI_DATASET_LICENSE_AUDIT.md`، وسجل الجرد `data/import-manifests/omni-medical-dictionaries-2026-12-20.json`.
+>
+> أداة الفحص التجريبي للقراءة فقط: `scripts/dry_run_dictionary_import.py` — التفاصيل في `docs/READ_ONLY_DICTIONARY_DRY_RUN.md`.
 
 > **نسخة الاستعادة التاريخية (2026-10-14):**  
 > Hugging Face Bucket: `DrAbdulmalek/github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` (11 MB، خاص).  

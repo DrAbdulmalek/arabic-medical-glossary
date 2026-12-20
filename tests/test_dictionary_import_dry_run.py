@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from unittest.mock import patch
+
 from scripts.dry_run_dictionary_import import InspectionError, scan_manifest
 
 
@@ -89,6 +91,34 @@ class TestDictionaryImportDryRun(unittest.TestCase):
         self.assertEqual(
             report["datasets"][0]["files"][0]["status"],
             "SYMLINK_PATH_BLOCKED",
+        )
+
+
+    def test_source_blob_mismatch_is_not_inspected(self):
+        self.manifest["datasets"][0]["files"][0]["git_blob_sha"] = "f" * 40
+        report = scan_manifest(self.manifest, self.root, inspect_held=True)
+        result = report["datasets"][0]["files"][0]
+        self.assertEqual(result["status"], "SOURCE_BLOB_MISMATCH_OR_MISSING")
+        self.assertNotIn("data_rows_after_header", result)
+
+    def test_duplicate_scan_memory_cap_is_reported(self):
+        self.csv_path.write_text(
+            "english,arabic\\na,أ\\nb,ب\\nc,ج\\n",
+            encoding="utf-8",
+        )
+        file_bytes = self.csv_path.read_bytes()
+        self.manifest["datasets"][0]["files"][0]["size_bytes"] = len(file_bytes)
+        self.manifest["datasets"][0]["files"][0]["git_blob_sha"] = hashlib.sha1(
+            f"blob {len(file_bytes)}\\0".encode("ascii") + file_bytes
+        ).hexdigest()
+        with patch("scripts.dry_run_dictionary_import.MAX_UNIQUE_ROWS", 1):
+            report = scan_manifest(self.manifest, self.root, inspect_held=True)
+        result = report["datasets"][0]["files"][0]
+        self.assertEqual(result["status"], "STRUCTURE_INSPECTED")
+        self.assertFalse(result["duplicate_scan_complete"])
+        self.assertEqual(
+            report["datasets"][0]["summary"]["duplicate_scans_incomplete"],
+            1,
         )
 
     def test_missing_source_identity_fails_closed(self):

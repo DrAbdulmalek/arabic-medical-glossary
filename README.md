@@ -1,20 +1,30 @@
 > [!IMPORTANT]
-> **📦 أُرشف هذا المستودع بالكامل خارج GitHub** — النسخة الكاملة (الشيفرة + تاريخ git كامل + جميع الفروع) محفوظة في:
+> **المستودع المرجعي المعتمد:** هذا المستودع هو الآن المصدر الأساسي (canonical) للمسارد الطبية العربية-الإنجليزية والمعاجم الطبية التي تجتاز مراجعة المصدر والترخيص والجودة.
 >
-> | الوجهة | المسار |
-> |---|---|
-> | 🤗 Hugging Face Bucket | [`DrAbdulmalek/github-repo-backups`](https://huggingface.co/buckets/DrAbdulmalek/github-repo-backups) — الملف: `2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` (11 MB) *(خاص — يتطلب توكن HF)* |
-> | 📁 Google Drive | `github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` |
+> نسخة الأرشيف الخارجي المؤرخة 2026-10-14 هي **نسخة استعادة تاريخية** وليست إعلاناً عن إيقاف المستودع الحالي. يجري توحيد العناصر المناسبة من `omni-medical-dictionaries` هنا تدريجياً، مع إبقاء المستودع المصدر دون حذف أو تعديل.
 >
-> **SHA256**: `48f19b74d0a7ef762d5ee0ddc6298a26f4fbe41d51390691123c299c969cd04c`
-> **آخر كومِت مُؤرشف**: `0b52555e39ed` — 2026-10-06T12:28:58Z — "fix(ci): daily-collect.yml schema violations (actionlint ×5) + missing"
+> لا تُنسخ ملفات القواميس أو الكتب أو البيانات المشتقة إلى هذا المستودع قبل التحقق من ترخيص كل مصدر على حدة. راجع `docs/OMNI_DICTIONARY_CONSOLIDATION.md` و`docs/OMNI_DATASET_LICENSE_AUDIT.md`، وسجل الجرد `data/import-manifests/omni-medical-dictionaries-2026-12-20.json`.
 >
-> للاستعادة راجع `RESTORE.md` داخل الـ Bucket. *تاريخ الأرشفة: 2026-10-14 — هذا المستودع أُرشف كاملاً.*
+> أداة الفحص التجريبي للقراءة فقط: `scripts/dry_run_dictionary_import.py` — التفاصيل في `docs/READ_ONLY_DICTIONARY_DRY_RUN.md`.
+>
+> مراجعة بيانات Archive.org الوصفية العامة فقط: `scripts/archive_metadata_audit.py` — سجل المعرفات والقيود في `docs/ARCHIVE_METADATA_REVIEW.md`. لا تُنزّل الأداة الكتب أو ملفات القواميس ولا تمنح موافقة ترخيص.
 
+> **نسخة الاستعادة التاريخية (2026-10-14):**  
+> Hugging Face Bucket: `DrAbdulmalek/github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` (11 MB، خاص).  
+> Google Drive: `github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz`.  
+> SHA-256: `48f19b74d0a7ef762d5ee0ddc6298a26f4fbe41d51390691123c299c969cd04c`; آخر كومِت ضمن النسخة: `0b52555e39ed`. هذه النسخة لا تشمل تغييرات ما بعد تاريخها.
 
 # Arabic Medical Glossary & Terminology Base
 
 ثنائي اللغة عربي-إنجليزي — مصطلحات وعبارات طبية مستخلصة من النشرات الدوائية والمراجع السريرية
+
+## سياسة توحيد المستودعات
+
+- `arabic-medical-glossary` هو المستودع الأساسي للبيانات والخدمات المعجمية الطبية.
+- `omni-medical-dictionaries` يبقى محفوظاً دون تعديل كمصدر تاريخي حتى اكتمال مراجعة مكوناته.
+- تُدمج أدوات استخراج المسارد القابلة لإعادة الاستخدام داخل هذا المستودع بعد مراجعة الكود والاختبارات.
+- تبقى قواعد البيانات والمصادر الأصلية منفصلة حتى إقرار مخطط موحد ومراجعة التعارضات.
+- لا تُستورد ملفات PDF أو القواميس المشتقة أو البيانات ذات الترخيص المجهول تلقائياً.
 
 ## البنية
 
@@ -22,6 +32,7 @@
 glossaries/          ← مسارد الجمل والعبارات المتقابلة (phrase-level)
 terms/               ← قواعد المصطلحات المفردية (term-level)
 sources/             ← مراجع المستخلصات (ملفات PDF/صور أصلية)
+data/import-manifests/ ← جرد مصادر الاستيراد وحالة الترخيص والبصمات
 ```
 
 ## المساهمة

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "mode": "OWNER_REVIEW_REQUIRED",
+  "policy": "No source-column mappings are approved yet. Add a mapping only after dataset-level rights review and inspection of the exact source schema. This file does not grant import permission.",
+  "datasets": {}
+}

@@ -44,6 +44,13 @@
         "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
         "note": "No dataset README or dataset-specific licence statement in the source folder.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     },
     {
@@ -71,6 +78,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "hosamaldin",
+        "metadata_endpoint": "https://archive.org/metadata/hosamaldin",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -98,6 +112,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "Al-mawridAModernArabic-englishDictionary--",
+        "metadata_endpoint": "https://archive.org/metadata/Al-mawridAModernArabic-englishDictionary--",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -139,6 +160,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "RAM2006ENAR",
+        "metadata_endpoint": "https://archive.org/metadata/RAM2006ENAR",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -166,6 +194,13 @@
         "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
         "note": "No dataset README or dataset-specific licence statement in the source folder.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     },
     {
@@ -193,6 +228,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "ArabicEnglishEnglishArabicPracticalDictionary",
+        "metadata_endpoint": "https://archive.org/metadata/ArabicEnglishEnglishArabicPracticalDictionary",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -213,6 +255,13 @@
         "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
         "note": "No dataset README or dataset-specific licence statement in the source folder.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     },
     {
@@ -247,6 +296,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-english-bilingual-visual-dictionary_202301",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-english-bilingual-visual-dictionary_202301",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -281,6 +337,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "the-bilingual-dictionary-arabic-english",
+        "metadata_endpoint": "https://archive.org/metadata/the-bilingual-dictionary-arabic-english",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -315,6 +378,13 @@
         "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
         "note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "bub_gb_HssafteBbqYC",
+        "metadata_endpoint": "https://archive.org/metadata/bub_gb_HssafteBbqYC",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -342,6 +412,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "in.ernet.dli.2015.108727",
+        "metadata_endpoint": "https://archive.org/metadata/in.ernet.dli.2015.108727",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -418,6 +495,13 @@
         "status": "BLOCKED_MIXED_RIGHTS",
         "note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     },
     {
@@ -452,6 +536,13 @@
         "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
         "note": "Historical title/date suggests it may merit public-domain review, but README only links an Archive.org scan; author death/publication/edition and jurisdictional status are not documented.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "anenglishandara03catagoog",
+        "metadata_endpoint": "https://archive.org/metadata/anenglishandara03catagoog",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -486,6 +577,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "englisharabicdic00wort",
+        "metadata_endpoint": "https://archive.org/metadata/englisharabicdic00wort",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -513,6 +611,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "HavaBookmarks",
+        "metadata_endpoint": "https://archive.org/metadata/HavaBookmarks",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -540,6 +645,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabicenglishdic00hava",
+        "metadata_endpoint": "https://archive.org/metadata/arabicenglishdic00hava",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -567,6 +679,13 @@
         "status": "BLOCKED_ACCESS_RESTRICTION",
         "note": "README explicitly states Archive.org controlled lending and describes AES-128-CTR decryption of the protected book. No PDF or extracted content may be imported.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "hittisnewmedical0000hitt",
+        "metadata_endpoint": "https://archive.org/metadata/hittisnewmedical0000hitt",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -601,6 +720,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-language-madinah-arabic-book-3-part-2-color-english-key",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-language-madinah-arabic-book-3-part-2-color-english-key",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -628,6 +754,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "the-oxford-english-arabic-dictionary-of-current-usage-by-nakdimon-s.-doniach",
+        "metadata_endpoint": "https://archive.org/metadata/the-oxford-english-arabic-dictionary-of-current-usage-by-nakdimon-s.-doniach",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -655,6 +788,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "oxford-duden_pictorial_english_dictionary_with_english-arabic_index_201705",
+        "metadata_endpoint": "https://archive.org/metadata/oxford-duden_pictorial_english_dictionary_with_english-arabic_index_201705",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -689,6 +829,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "OXFRD2010AREN",
+        "metadata_endpoint": "https://archive.org/metadata/OXFRD2010AREN",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -723,6 +870,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "20200411_20200411_2132",
+        "metadata_endpoint": "https://archive.org/metadata/20200411_20200411_2132",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -757,6 +911,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "quran-arabic-english-clearquran_20210307",
+        "metadata_endpoint": "https://archive.org/metadata/quran-arabic-english-clearquran_20210307",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -791,6 +952,13 @@
         "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
         "note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "cu31924026873194",
+        "metadata_endpoint": "https://archive.org/metadata/cu31924026873194",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -818,6 +986,13 @@
         "status": "HOLD_SOURCE_AND_PRIVACY_REVIEW",
         "note": "No dataset README or rights statement in the source folder. Verify source owner, official publication terms, update rights, and ensure the progress file contains no sensitive operational or personal information.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     },
     {
@@ -852,6 +1027,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-english-bilingual-visual-dictionary-2009",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-english-bilingual-visual-dictionary-2009",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -886,6 +1068,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-english-bilingual-visual-dictionary_201704",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-english-bilingual-visual-dictionary_201704",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -920,6 +1109,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-english-bilingual-visual-dictionary_202009",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-english-bilingual-visual-dictionary_202009",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -954,6 +1150,13 @@
         "status": "HOLD_LICENSE_REVIEW",
         "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": "arabic-english-bilingual-visual-dictionary-dk-visual-dictionaries-by-dk",
+        "metadata_endpoint": "https://archive.org/metadata/arabic-english-bilingual-visual-dictionary-dk-visual-dictionaries-by-dk",
+        "lookup_status": "PENDING_PRIMARY_METADATA_LOOKUP",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "Identifier transcribed from the source repository README; item-level metadata has not yet been independently verified."
       }
     },
     {
@@ -981,6 +1184,13 @@
         "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
         "note": "No dataset README or dataset-specific licence statement in the source folder.",
         "redistribution_approved": false
+      },
+      "archive_org": {
+        "identifier": null,
+        "metadata_endpoint": null,
+        "lookup_status": "SOURCE_IDENTIFIER_NOT_DOCUMENTED",
+        "rights_assessment": "NOT_ASSESSED",
+        "note": "No Archive.org item identifier was documented in the reviewed source README/tree."
       }
     }
   ],
@@ -990,5 +1200,12 @@
     "repository_license": "Root MIT licence has placeholder copyright fields and applies to code; it does not automatically license bundled third-party books/datasets.",
     "datasets_approved_for_redistribution": 0,
     "rule": "All datasets remain blocked from import and publication until dataset-level rights, attribution, source provenance, and data-quality checks are documented."
+  },
+  "archive_metadata_policy": {
+    "checked_at": "2026-12-20",
+    "method": "Public Archive.org metadata JSON endpoint only; no item files, OCR text, scans, or downloads.",
+    "rights_interpretation": "Uploader-supplied rights/licenseurl metadata is a lead for review, not independent proof of permission or public-domain status.",
+    "approval_count": 0,
+    "missing_identifiers": []
   }
 }

@@ -23,23 +23,28 @@
       "id": "al-mawrid-al-qareeb",
       "file_count": 2,
       "total_bytes": 17753571,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
       "files": [
         {
           "path": "data/al-mawrid-al-qareeb/al-mawrid-al-qareeb.tsv",
           "size_bytes": 25157,
           "git_blob_sha": "f57527239c4eb5e58dcf9dad349b86e748c378e0",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         },
         {
           "path": "data/al-mawrid-al-qareeb/almawridalquaree0000baal.pdf",
           "size_bytes": 17728414,
           "git_blob_sha": "1c039f66070c9482a3c5d7421fc086a3cbaf350b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+        "note": "No dataset README or dataset-specific licence statement in the source folder.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "al-mawrid-dictionary",
@@ -51,17 +56,22 @@
           "path": "data/al-mawrid-dictionary/README.md",
           "size_bytes": 206,
           "git_blob_sha": "3a067891130692694f7f0b4df6b24c6dbc742675",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/al-mawrid-dictionary/al-mawrid-dictionary.pdf",
           "size_bytes": 45052717,
           "git_blob_sha": "d3c69b823f380eac754c4a34dba384855b1bf96b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "al-mawrid-modern-dict",
@@ -73,17 +83,22 @@
           "path": "data/al-mawrid-modern-dict/README.md",
           "size_bytes": 215,
           "git_blob_sha": "fcd0ae03a75fcf59af8be14cc466ed701a9c30d4",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/al-mawrid-modern-dict/al-mawrid-modern-dict.pdf",
           "size_bytes": 31072970,
           "git_blob_sha": "e89a695c8176950872759d7a3f164aec185923dc",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "al-shamil-dictionary",
@@ -95,53 +110,63 @@
           "path": "data/al-shamil-dictionary/README.md",
           "size_bytes": 207,
           "git_blob_sha": "821f185ada98f5e7f96a11ea0b21842b284abf00",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/al-shamil-dictionary/al-shamil-dictionary.pdf",
           "size_bytes": 8182016,
           "git_blob_sha": "afc31fef94a811bb42d45ff0ce375f2cc98de801",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/al-shamil-dictionary/al-shamil-dictionary.tsv",
           "size_bytes": 1298432,
           "git_blob_sha": "8a53a0be7d634a79178465c40dfc1cda9d519e7e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/al-shamil-dictionary/al-shamil-dictionary_corrected.tsv",
           "size_bytes": 187394,
           "git_blob_sha": "feebce4413bf2d4635e7351265927aea32030e6f",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "arabic-dictionary-awde",
       "file_count": 2,
       "total_bytes": 18238327,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
       "files": [
         {
           "path": "data/arabic-dictionary-awde/arabic-dictionary-awde.tsv",
           "size_bytes": 90868,
           "git_blob_sha": "17d0929337b2435b381cc4ecf36579c2c7a832c9",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         },
         {
           "path": "data/arabic-dictionary-awde/arabicdictionary0000awde.pdf",
           "size_bytes": 18147459,
           "git_blob_sha": "391e209e2c763dd81d627a95cc7944c3cf3a8054",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+        "note": "No dataset README or dataset-specific licence statement in the source folder.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "arabic-english-practical-2",
@@ -153,32 +178,42 @@
           "path": "data/arabic-english-practical-2/README.md",
           "size_bytes": 218,
           "git_blob_sha": "7fb4cb26abbbd6faa09e6fc4fba449bc87049e38",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/arabic-english-practical-2/arabic-english-practical-2.pdf",
           "size_bytes": 61375932,
           "git_blob_sha": "f88c92cc5c1b3cfa3802d9b2d609dfb21d491310",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "arabic-english-practical-dictionary",
       "file_count": 1,
       "total_bytes": 48297052,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
       "files": [
         {
           "path": "data/arabic-english-practical-dictionary/arabicpracticald00nich.pdf",
           "size_bytes": 48297052,
           "git_blob_sha": "dda57d231b58652e2825baa2d3efb3e1abe82a43",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+        "note": "No dataset README or dataset-specific licence statement in the source folder.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "arabic-english-visual-dictionary",
@@ -190,24 +225,29 @@
           "path": "data/arabic-english-visual-dictionary/README.md",
           "size_bytes": 284,
           "git_blob_sha": "ebde130e8e74b5326cb6410204cd748a14c18e5e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/arabic-english-visual-dictionary/arabic-english-visual-dictionary.pdf",
           "size_bytes": 38830883,
           "git_blob_sha": "3923edec6e1d79b4eb779ab9cf249278d4b7e18c",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/arabic-english-visual-dictionary/arabic-english-visual-dictionary.tsv",
           "size_bytes": 1461149,
           "git_blob_sha": "21fab5315bb91132c2bee5c9562c0e6cd3c19954",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "bilingual-dict-rsc",
@@ -219,53 +259,63 @@
           "path": "data/bilingual-dict-rsc/README.md",
           "size_bytes": 191,
           "git_blob_sha": "471379baa52a7d55f46444aeca69ee2377874f0e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/bilingual-dict-rsc/bilingual-dict-rsc.pdf",
           "size_bytes": 44552189,
           "git_blob_sha": "3c5228bc35c653509046fbbbe291d9841e52a861",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/bilingual-dict-rsc/bilingual-dict-rsc.tsv",
           "size_bytes": 5526920,
           "git_blob_sha": "ea034e0fbcc16977a95dd0bee5e018d1ab835486",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "catafago-dict",
       "file_count": 3,
       "total_bytes": 70600906,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
       "files": [
         {
           "path": "data/catafago-dict/README.md",
           "size_bytes": 215,
           "git_blob_sha": "442db91d9d454ef8ec1912dc90e6aedf621c160d",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         },
         {
           "path": "data/catafago-dict/catafago-dict.pdf",
           "size_bytes": 64892145,
           "git_blob_sha": "7ef792d68af10f019cec43b112b6879b3e88041b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         },
         {
           "path": "data/catafago-dict/catafago-dict.tsv",
           "size_bytes": 5708546,
           "git_blob_sha": "e33d13ccd3ad91f805733dc5fbfbd9fdea636cc8",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+        "note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "elias-modern-dict",
@@ -277,117 +327,132 @@
           "path": "data/elias-modern-dict/README.md",
           "size_bytes": 160,
           "git_blob_sha": "073e61bc590a3c23d2ed0cee167789375c81ea31",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/elias-modern-dict/elias-modern-dict.pdf",
           "size_bytes": 41810439,
           "git_blob_sha": "8ad3d8d14c26ccc9914d85a0bef3ef8f1ca473b6",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "eng-ara-eng-dictionary",
       "file_count": 9,
       "total_bytes": 113102597,
-      "import_status": "BLOCKED_MIXED_LICENSES",
+      "import_status": "BLOCKED_MIXED_RIGHTS",
       "files": [
         {
           "path": "data/eng-ara-eng-dictionary/Arabic_Dictionary.csv",
           "size_bytes": 11286486,
           "git_blob_sha": "0b1b0751528ad1565f6bed51c9d3529e59f3d37a",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/Babylon_Arabic_English.csv",
           "size_bytes": 5539736,
           "git_blob_sha": "ad7d9b98d1ddddb9d58036c4828a42a38e2d4459",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/Babylon_English_Arabic.csv",
           "size_bytes": 6409645,
           "git_blob_sha": "bc5a495bc6447b34589fd269d98d36357f1718a0",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/Concise_English_Arabic.csv",
           "size_bytes": 4950197,
           "git_blob_sha": "f3f6064919b166d2b4ca14f3a08562721a07e242",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/English_Arabic.csv",
           "size_bytes": 25767164,
           "git_blob_sha": "247bc45f6a83ce7f25ba0a87fe848b190f718359",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/English_Arabic_Glossary.csv",
           "size_bytes": 10555364,
           "git_blob_sha": "2243bc971cebe51b9b11b41b5b2b044e9e2a625c",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/Medicine_English_Arabic.csv",
           "size_bytes": 7837258,
           "git_blob_sha": "fe5ca7293c1030eccb699363efec1d2eb7d1f548",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/README.md",
           "size_bytes": 1906,
           "git_blob_sha": "0ee202ded2dc1fca3de46b40eac3639000552491",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         },
         {
           "path": "data/eng-ara-eng-dictionary/eng_ara_eng_combined.csv",
           "size_bytes": 40754841,
           "git_blob_sha": "c4d5ad1c09b4cf399b3d2cdbe50d9e293257d1b7",
-          "license_status": "BLOCKED_MIXED_LICENSES",
-          "review_note": "Source README identifies Babylon copyrighted material and mixed original licences; do not redistribute the combined or component datasets until each component is separated and its licence verified."
+          "license_status": "BLOCKED_MIXED_RIGHTS",
+          "review_note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "BLOCKED_MIXED_RIGHTS",
+        "note": "README explicitly identifies Babylon copyrighted dictionaries and mixed original licences including GPL ArabEyes/FreeDict and a named third-party Concise dictionary. Split and verify each component before any use.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "english-arabic-dictionary-1828",
       "file_count": 3,
       "total_bytes": 30522107,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
       "files": [
         {
           "path": "data/english-arabic-dictionary-1828/README.md",
           "size_bytes": 228,
           "git_blob_sha": "1e8c0974b6d9331507acbee67eacdc349163455b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical title/date suggests it may merit public-domain review, but README only links an Archive.org scan; author death/publication/edition and jurisdictional status are not documented."
         },
         {
           "path": "data/english-arabic-dictionary-1828/english-arabic-dictionary-1828.pdf",
           "size_bytes": 30421330,
           "git_blob_sha": "1ac5214ccdc80996b50bc0f49ecdff54b1d493b7",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical title/date suggests it may merit public-domain review, but README only links an Archive.org scan; author death/publication/edition and jurisdictional status are not documented."
         },
         {
           "path": "data/english-arabic-dictionary-1828/english-arabic-dictionary-1828.tsv.partial",
           "size_bytes": 100549,
           "git_blob_sha": "b2bb9b575c85cd48dde49e318b7554a34fde5f86",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical title/date suggests it may merit public-domain review, but README only links an Archive.org scan; author death/publication/edition and jurisdictional status are not documented."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+        "note": "Historical title/date suggests it may merit public-domain review, but README only links an Archive.org scan; author death/publication/edition and jurisdictional status are not documented.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "english-arabic-school-dictionary",
@@ -399,24 +464,29 @@
           "path": "data/english-arabic-school-dictionary/README.md",
           "size_bytes": 220,
           "git_blob_sha": "1bc461b092c714491599946d27a33edc8200b058",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/english-arabic-school-dictionary/english-arabic-school-dictionary.pdf",
           "size_bytes": 60478788,
           "git_blob_sha": "b36944e6e18afc523755aaec3a197e1434f5095e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/english-arabic-school-dictionary/english-arabic-school-dictionary.tsv",
           "size_bytes": 4751521,
           "git_blob_sha": "1695d6ae3b830f5ca557e73ff732fd4433b77296",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "hava-arabic-english-dictionary",
@@ -428,17 +498,22 @@
           "path": "data/hava-arabic-english-dictionary/README.md",
           "size_bytes": 225,
           "git_blob_sha": "55ec1b3f8a1c003b49509a3555ac8026ce858d0f",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/hava-arabic-english-dictionary/hava-arabic-english-dictionary.pdf",
           "size_bytes": 55261031,
           "git_blob_sha": "6b137ea8b7e67ef3bcbbab6d6d549afd4c7318fd",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "hava-students-dict",
@@ -450,17 +525,22 @@
           "path": "data/hava-students-dict/README.md",
           "size_bytes": 226,
           "git_blob_sha": "f0083a41b9cfe48380f9ab0f501cf26cfd3870e7",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/hava-students-dict/hava-students-dict.pdf",
           "size_bytes": 55378695,
           "git_blob_sha": "0cba49ccdcf9ff11c1d1a6efd8a749de1594c9de",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "hitti_medical_dictionary",
@@ -473,16 +553,21 @@
           "size_bytes": 810,
           "git_blob_sha": "af3d5482ed1b9479bff6bf68a84427e16e288f72",
           "license_status": "BLOCKED_ACCESS_RESTRICTION",
-          "review_note": "Source README states the book is protected by Archive.org controlled lending; do not copy PDF or extracted content without rights review."
+          "review_note": "README explicitly states Archive.org controlled lending and describes AES-128-CTR decryption of the protected book. No PDF or extracted content may be imported."
         },
         {
           "path": "data/hitti_medical_dictionary/hitti_medical_dictionary.pdf",
           "size_bytes": 67637433,
           "git_blob_sha": "071538e3f33c008e91ef5862849f311666867358",
           "license_status": "BLOCKED_ACCESS_RESTRICTION",
-          "review_note": "Source README states the book is protected by Archive.org controlled lending; do not copy PDF or extracted content without rights review."
+          "review_note": "README explicitly states Archive.org controlled lending and describes AES-128-CTR decryption of the protected book. No PDF or extracted content may be imported."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "BLOCKED_ACCESS_RESTRICTION",
+        "note": "README explicitly states Archive.org controlled lending and describes AES-128-CTR decryption of the protected book. No PDF or extracted content may be imported.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "madinah-arabic-book-3-key",
@@ -494,24 +579,29 @@
           "path": "data/madinah-arabic-book-3-key/README.md",
           "size_bytes": 303,
           "git_blob_sha": "58d530297fab8784f0ae81ad39031d936517dbed",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/madinah-arabic-book-3-key/madinah-arabic-book-3-key.pdf",
           "size_bytes": 36460763,
           "git_blob_sha": "40c0b9e59b8ab2465cce52c92e2e3559ed421081",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/madinah-arabic-book-3-key/madinah-arabic-book-3-key.tsv",
           "size_bytes": 62889,
           "git_blob_sha": "ca70b73400388178f02527c041ee941642ca5a69",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "oxford-doniach-dict",
@@ -523,17 +613,22 @@
           "path": "data/oxford-doniach-dict/README.md",
           "size_bytes": 266,
           "git_blob_sha": "ad4a933203b1b737e7ec344b218976975930fad5",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-doniach-dict/oxford-doniach-dict.pdf",
           "size_bytes": 33657319,
           "git_blob_sha": "707a1aadc3a3f196123b4e648c7e3d41025c4873",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "oxford-duden-pictorial-dictionary",
@@ -545,17 +640,22 @@
           "path": "data/oxford-duden-pictorial-dictionary/README.md",
           "size_bytes": 335,
           "git_blob_sha": "831636431aa6e75aba2312ed123b6e3cbff2fda5",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-duden-pictorial-dictionary/oxford-duden-pictorial-dictionary.pdf",
           "size_bytes": 38365154,
           "git_blob_sha": "ec875d30afbc57720d3ccb2e875215f7911a802b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "oxford-essential-arabic",
@@ -567,24 +667,29 @@
           "path": "data/oxford-essential-arabic/README.md",
           "size_bytes": 203,
           "git_blob_sha": "5538e92737f3e6836d6fc94e3d4b7037fcad96a0",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-essential-arabic/oxford-essential-arabic.pdf",
           "size_bytes": 11258373,
           "git_blob_sha": "e76870929a746452055625653a9f28e119c7ae6f",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-essential-arabic/oxford-essential-arabic.tsv",
           "size_bytes": 1461135,
           "git_blob_sha": "e024b3c3a5af6837d4a1d80d6e9a0a7d6b8f7ed3",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "oxford-pictorial-arabic-dictionary",
@@ -596,24 +701,29 @@
           "path": "data/oxford-pictorial-arabic-dictionary/README.md",
           "size_bytes": 243,
           "git_blob_sha": "65f840073674ec2e3132a74a820cff7b7fe2594a",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-pictorial-arabic-dictionary/oxford-pictorial-arabic-dictionary.pdf",
           "size_bytes": 81433863,
           "git_blob_sha": "30e0eff1283fcfb1a2d180c637f02f9c39f5a294",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/oxford-pictorial-arabic-dictionary/oxford-pictorial-arabic-dictionary.tsv",
           "size_bytes": 1298462,
           "git_blob_sha": "fe5aac71ddcd4b55fbc93a979219b06346924564",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "quran-arabic-english-clear",
@@ -625,75 +735,90 @@
           "path": "data/quran-arabic-english-clear/README.md",
           "size_bytes": 251,
           "git_blob_sha": "a931b907e2d2744a2fc26108dbd22d7371117fee",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/quran-arabic-english-clear/quran-arabic-english-clear.pdf",
           "size_bytes": 6765876,
           "git_blob_sha": "95977b9caa296b0ad26535d3ada315e70f62b1f0",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/quran-arabic-english-clear/quran-arabic-english-clear.tsv",
           "size_bytes": 6914173,
           "git_blob_sha": "65f5f5521cbeb6d671a50ee818acc52ddfd51133",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "steingass-dict",
       "file_count": 3,
       "total_bytes": 71741028,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
       "files": [
         {
           "path": "data/steingass-dict/README.md",
           "size_bytes": 216,
           "git_blob_sha": "4edce6c9633bebaf59dbd79762b72b924ed4f80e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         },
         {
           "path": "data/steingass-dict/steingass-dict.pdf",
           "size_bytes": 65657033,
           "git_blob_sha": "7ae7f52cb87efeddec24a5b0760010064c0cecf2",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         },
         {
           "path": "data/steingass-dict/steingass-dict.tsv",
           "size_bytes": 6083779,
           "git_blob_sha": "3a87aca76c32a80e97ad8523f39054e5f08cb1cc",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+          "review_note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_PUBLIC_DOMAIN_REVIEW",
+        "note": "Historical dictionary candidate only. README identifies an Archive.org scan but provides no edition/publication or rights evidence sufficient to approve redistribution.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "syrian-pharma-reference",
       "file_count": 2,
       "total_bytes": 4686851,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_SOURCE_AND_PRIVACY_REVIEW",
       "files": [
         {
           "path": "data/syrian-pharma-reference/syrian_v4_progress.json",
           "size_bytes": 70,
           "git_blob_sha": "d897e5b204dabc0c4fcfe1491ba26588c5857c1a",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_AND_PRIVACY_REVIEW",
+          "review_note": "No dataset README or rights statement in the source folder. Verify source owner, official publication terms, update rights, and ensure the progress file contains no sensitive operational or personal information."
         },
         {
           "path": "data/syrian-pharma-reference/المرجع_الدوائي_السوري_v4.tsv",
           "size_bytes": 4686781,
           "git_blob_sha": "6baa01d95023f76f9807aa31113d99072040313a",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_AND_PRIVACY_REVIEW",
+          "review_note": "No dataset README or rights statement in the source folder. Verify source owner, official publication terms, update rights, and ensure the progress file contains no sensitive operational or personal information."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_SOURCE_AND_PRIVACY_REVIEW",
+        "note": "No dataset README or rights statement in the source folder. Verify source owner, official publication terms, update rights, and ensure the progress file contains no sensitive operational or personal information.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "visual-dict-2009",
@@ -705,24 +830,29 @@
           "path": "data/visual-dict-2009/README.md",
           "size_bytes": 205,
           "git_blob_sha": "9482b54277ebcac723cf94106873ded652b876bf",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2009/visual-dict-2009.pdf",
           "size_bytes": 38830883,
           "git_blob_sha": "3923edec6e1d79b4eb779ab9cf249278d4b7e18c",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2009/visual-dict-2009.tsv",
           "size_bytes": 1455629,
           "git_blob_sha": "0b0e1a352d118bee5db3157a5ccfe44c600b7301",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "visual-dict-2017",
@@ -734,24 +864,29 @@
           "path": "data/visual-dict-2017/README.md",
           "size_bytes": 209,
           "git_blob_sha": "0643951c788d2c397f3d9d6dd130fa6e85c6d8cf",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2017/visual-dict-2017.pdf",
           "size_bytes": 52123106,
           "git_blob_sha": "9fe3c9c0e10d5fda24454608505f1efc51a80ee7",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2017/visual-dict-2017.tsv",
           "size_bytes": 1458702,
           "git_blob_sha": "6c4fbcc64bd38e567f3bdfef44c9e929464b62c4",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "visual-dict-2020",
@@ -763,24 +898,29 @@
           "path": "data/visual-dict-2020/README.md",
           "size_bytes": 209,
           "git_blob_sha": "90166ba18362632c9f5ccc20447bfee464c7b35e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2020/visual-dict-2020.pdf",
           "size_bytes": 38830883,
           "git_blob_sha": "3923edec6e1d79b4eb779ab9cf249278d4b7e18c",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-2020/visual-dict-2020.tsv",
           "size_bytes": 1455629,
           "git_blob_sha": "21db6bc161847a5064c1ca95a8fbbe2f78b9efb2",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "visual-dict-dk",
@@ -792,46 +932,63 @@
           "path": "data/visual-dict-dk/README.md",
           "size_bytes": 251,
           "git_blob_sha": "b8bd5df83b0de15a9801ef7cc7dd9eacfd115dc5",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-dk/visual-dict-dk.pdf",
           "size_bytes": 22188161,
           "git_blob_sha": "0720c3975b518e6986fa7bfefc34c4972fbfed0e",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         },
         {
           "path": "data/visual-dict-dk/visual-dict-dk.tsv",
           "size_bytes": 1036239,
           "git_blob_sha": "6570adb6ee9707a9928ac6299b42a8d2fa0767a6",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_LICENSE_REVIEW",
+          "review_note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_LICENSE_REVIEW",
+        "note": "README identifies an Archive.org-hosted scan or source but does not state a dataset-level redistribution licence. Archive.org availability is not proof of permission to redistribute.",
+        "redistribution_approved": false
+      }
     },
     {
       "id": "word-to-word-bilingual-dictionary",
       "file_count": 2,
       "total_bytes": 15129280,
-      "import_status": "HOLD_LICENSE_REVIEW",
+      "import_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
       "files": [
         {
           "path": "data/word-to-word-bilingual-dictionary/word-to-word-bilingual-dictionary.tsv",
           "size_bytes": 494942,
           "git_blob_sha": "a78c3a636e04f7262cedf6c9030b6ab96f12de6b",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         },
         {
           "path": "data/word-to-word-bilingual-dictionary/wordtowordbiling0000boud.pdf",
           "size_bytes": 14634338,
           "git_blob_sha": "1602ed79b71f991c36ab529cbaa063b8f4688077",
-          "license_status": "REVIEW_REQUIRED",
-          "review_note": "No dataset-specific redistribution licence verified; repository-level MIT licence is not sufficient evidence for this asset."
+          "license_status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+          "review_note": "No dataset README or dataset-specific licence statement in the source folder."
         }
-      ]
+      ],
+      "license_review": {
+        "status": "HOLD_SOURCE_DOCUMENTATION_MISSING",
+        "note": "No dataset README or dataset-specific licence statement in the source folder.",
+        "redistribution_approved": false
+      }
     }
-  ]
+  ],
+  "license_audit": {
+    "reviewed_at": "2026-12-20",
+    "evidence_scope": "Source repository tree, root LICENSE, and all 25 data/**/README.md files. No legal opinion or independent rights-holder permission obtained.",
+    "repository_license": "Root MIT licence has placeholder copyright fields and applies to code; it does not automatically license bundled third-party books/datasets.",
+    "datasets_approved_for_redistribution": 0,
+    "rule": "All datasets remain blocked from import and publication until dataset-level rights, attribution, source provenance, and data-quality checks are documented."
+  }
 }

@@ -93,7 +93,6 @@ class TestDictionaryImportDryRun(unittest.TestCase):
             "SYMLINK_PATH_BLOCKED",
         )
 
-
     def test_source_blob_mismatch_is_not_inspected(self):
         self.manifest["datasets"][0]["files"][0]["git_blob_sha"] = "f" * 40
         report = scan_manifest(self.manifest, self.root, inspect_held=True)
@@ -103,13 +102,13 @@ class TestDictionaryImportDryRun(unittest.TestCase):
 
     def test_duplicate_scan_memory_cap_is_reported(self):
         self.csv_path.write_text(
-            "english,arabic\\na,أ\\nb,ب\\nc,ج\\n",
+            "english,arabic\na,أ\nb,ب\nc,ج\n",
             encoding="utf-8",
         )
         file_bytes = self.csv_path.read_bytes()
         self.manifest["datasets"][0]["files"][0]["size_bytes"] = len(file_bytes)
         self.manifest["datasets"][0]["files"][0]["git_blob_sha"] = hashlib.sha1(
-            f"blob {len(file_bytes)}\\0".encode("ascii") + file_bytes
+            f"blob {len(file_bytes)}\0".encode("ascii") + file_bytes
         ).hexdigest()
         with patch("scripts.dry_run_dictionary_import.MAX_UNIQUE_ROWS", 1):
             report = scan_manifest(self.manifest, self.root, inspect_held=True)

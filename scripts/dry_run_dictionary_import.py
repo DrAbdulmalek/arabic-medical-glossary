@@ -12,7 +12,6 @@ import argparse
 import csv
 import hashlib
 import json
-import os
 import stat
 import sys
 from pathlib import Path
@@ -30,7 +29,11 @@ class InspectionError(Exception):
 
 def _safe_regular_file(root: Path, relative_path: str) -> Path:
     rel = Path(relative_path)
-    if rel.is_absolute() or not rel.parts or any(p in {"", ".", ".."} for p in rel.parts):
+    if (
+        rel.is_absolute()
+        or not rel.parts
+        or any(part in {"", ".", ".."} for part in rel.parts)
+    ):
         raise InspectionError("UNSAFE_MANIFEST_PATH")
 
     current = root
@@ -216,11 +219,18 @@ def scan_manifest(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, help="Consolidation JSON manifest")
-    parser.add_argument("--source-root", required=True, help="Local checkout of source repo")
+    parser.add_argument(
+        "--source-root",
+        required=True,
+        help="Local checkout of source repo",
+    )
     parser.add_argument(
         "--inspect-held",
         action="store_true",
-        help="Inspect local CSV/TSV structure even while rights are held; never imports",
+        help=(
+            "Inspect local CSV/TSV structure even while rights are held; "
+            "never imports"
+        ),
     )
     parser.add_argument(
         "--output",

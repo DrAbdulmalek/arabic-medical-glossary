@@ -1202,7 +1202,6 @@
     "rule": "All datasets remain blocked from import and publication until dataset-level rights, attribution, source provenance, and data-quality checks are documented."
   },
   "archive_metadata_policy": {
-    "checked_at": "2026-12-20",
     "method": "Public Archive.org metadata JSON endpoint only; no item files, OCR text, scans, or downloads.",
     "rights_interpretation": "Uploader-supplied rights/licenseurl metadata is a lead for review, not independent proof of permission or public-domain status.",
     "approval_count": 0,
@@ -1216,6 +1215,8 @@
     ],
     "identifier_count": 24,
     "dataset_count": 30,
-    "note": "eng-ara-eng-dictionary is a mixed-origin collection and has no single Archive.org item identifier; its component rights require separate review."
+    "note": "24 identifiers were transcribed from source READMEs. The automated public-metadata lookup is implemented but has not yet produced a CI result for the current PR head.",
+    "prepared_at": "2026-12-20",
+    "metadata_lookup_status": "NOT_RUN_NO_CI_RESULT_FOR_CURRENT_HEAD"
   }
 }

@@ -8,6 +8,7 @@ The script `scripts/dry_run_dictionary_import.py` is a **read-only inspection ut
 - Never writes to the source checkout or canonical database.
 - Does not execute OCR, downloaders, collectors, or external programs.
 - Refuses symlinked source paths and non-regular files.
+- Verifies each inspected tabular file against the Git blob SHA recorded in the source-pinned manifest; mismatches are skipped.
 - Ignores PDF and other unsupported formats.
 - Enforces a 256 MiB per-file inspection cap and a 1 MiB CSV field cap.
 - Emits headers, counts, duplicate-row counts, statuses, and provenance identifiers only; never emits dictionary values.
@@ -40,7 +41,7 @@ python scripts/dry_run_dictionary_import.py \
 
 ## Duplicate and conflict semantics
 
-- Duplicate rows are counted by exact normalized full-row equality within each file.
+- Duplicate rows are counted by exact normalized full-row equality within each file, with a 250,000-unique-row memory cap; reports mark an incomplete duplicate scan if that cap is reached.
 - These are preliminary row duplicates, not clinical term equivalence.
 - Canonical English-Arabic conflicts are deliberately `NOT_ASSESSED` until owner-approved per-file column mappings and an explicit read-only canonical snapshot are supplied.
 - The empty `config/dictionary-import-mappings.json` is a review gate, not a guessed schema.

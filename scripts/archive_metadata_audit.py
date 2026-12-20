@@ -117,7 +117,9 @@ def fetch_item_metadata(identifier: str, timeout: float = 15.0) -> dict[str, Any
     }
 
 
-def audit_manifest(manifest: dict[str, Any], delay_seconds: float = 0.25) -> dict[str, Any]:
+def audit_manifest(
+    manifest: dict[str, Any], delay_seconds: float = 0.25
+) -> dict[str, Any]:
     if manifest.get("schema_version") != 1:
         raise ValueError("UNSUPPORTED_MANIFEST_SCHEMA")
     results = []

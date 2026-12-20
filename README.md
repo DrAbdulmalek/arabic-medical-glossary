@@ -6,6 +6,8 @@
 > لا تُنسخ ملفات القواميس أو الكتب أو البيانات المشتقة إلى هذا المستودع قبل التحقق من ترخيص كل مصدر على حدة. راجع `docs/OMNI_DICTIONARY_CONSOLIDATION.md` و`docs/OMNI_DATASET_LICENSE_AUDIT.md`، وسجل الجرد `data/import-manifests/omni-medical-dictionaries-2026-12-20.json`.
 >
 > أداة الفحص التجريبي للقراءة فقط: `scripts/dry_run_dictionary_import.py` — التفاصيل في `docs/READ_ONLY_DICTIONARY_DRY_RUN.md`.
+>
+> مراجعة بيانات Archive.org الوصفية العامة فقط: `scripts/archive_metadata_audit.py` — سجل المعرفات والقيود في `docs/ARCHIVE_METADATA_REVIEW.md`. لا تُنزّل الأداة الكتب أو ملفات القواميس ولا تمنح موافقة ترخيص.
 
 > **نسخة الاستعادة التاريخية (2026-10-14):**  
 > Hugging Face Bucket: `DrAbdulmalek/github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` (11 MB، خاص).  

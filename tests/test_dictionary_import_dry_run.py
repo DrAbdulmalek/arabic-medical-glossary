@@ -19,7 +19,7 @@ class TestDictionaryImportDryRun(unittest.TestCase):
         )
         file_bytes = self.csv_path.read_bytes()
         git_blob_sha = hashlib.sha1(
-            f"blob {len(file_bytes)}\\0".encode("ascii") + file_bytes
+            f"blob {len(file_bytes)}\0".encode("ascii") + file_bytes
         ).hexdigest()
         self.manifest = {
             "schema_version": 1,

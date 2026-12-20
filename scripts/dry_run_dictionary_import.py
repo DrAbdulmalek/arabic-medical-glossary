@@ -20,6 +20,7 @@ from typing import Any
 
 MAX_FILE_BYTES = 256 * 1024 * 1024
 MAX_FIELD_SIZE = 1024 * 1024
+MAX_UNIQUE_ROWS = 250_000
 SUPPORTED_EXTENSIONS = {".csv": ",", ".tsv": "\t"}
 
 
@@ -52,12 +53,23 @@ def _safe_regular_file(root: Path, relative_path: str) -> Path:
     return current
 
 
+def _git_blob_sha(path: Path) -> str:
+    size = path.stat().st_size
+    digest = hashlib.sha1()
+    digest.update(f"blob {size}\\0".encode("ascii"))
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def _inspect_delimited_file(path: Path, delimiter: str) -> dict[str, Any]:
     csv.field_size_limit(MAX_FIELD_SIZE)
     seen: set[str] = set()
     duplicate_rows = 0
     data_rows = 0
     empty_rows = 0
+    duplicate_scan_complete = True
     header: list[str] = []
 
     try:
@@ -73,6 +85,7 @@ def _inspect_delimited_file(path: Path, delimiter: str) -> dict[str, Any]:
                     "data_rows_after_header": 0,
                     "duplicate_rows": 0,
                     "empty_rows": 0,
+                    "duplicate_scan_complete": True,
                 }
 
             for row in reader:
@@ -84,8 +97,10 @@ def _inspect_delimited_file(path: Path, delimiter: str) -> dict[str, Any]:
                 digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
                 if digest in seen:
                     duplicate_rows += 1
-                else:
+                elif len(seen) < MAX_UNIQUE_ROWS:
                     seen.add(digest)
+                else:
+                    duplicate_scan_complete = False
     except (UnicodeDecodeError, csv.Error, OSError):
         return {
             "status": "PARSE_OR_ENCODING_REVIEW_REQUIRED",
@@ -94,6 +109,7 @@ def _inspect_delimited_file(path: Path, delimiter: str) -> dict[str, Any]:
             "data_rows_after_header": None,
             "duplicate_rows": None,
             "empty_rows": None,
+            "duplicate_scan_complete": False,
         }
 
     return {
@@ -103,6 +119,7 @@ def _inspect_delimited_file(path: Path, delimiter: str) -> dict[str, Any]:
         "data_rows_after_header": data_rows,
         "duplicate_rows": duplicate_rows,
         "empty_rows": empty_rows,
+        "duplicate_scan_complete": duplicate_scan_complete,
     }
 
 
@@ -135,6 +152,7 @@ def scan_manifest(
                 "records_after_assumed_header": 0,
                 "duplicate_rows": 0,
                 "files_skipped": 0,
+                "duplicate_scans_incomplete": 0,
             },
         }
 
@@ -166,6 +184,17 @@ def scan_manifest(
                     item.get("size_bytes") is None
                     or path.stat().st_size == item.get("size_bytes")
                 )
+                file_result["observed_git_blob_sha"] = _git_blob_sha(path)
+                expected_sha = item.get("git_blob_sha")
+                file_result["git_blob_sha_matches"] = (
+                    expected_sha is not None
+                    and file_result["observed_git_blob_sha"] == expected_sha
+                )
+                if not file_result["git_blob_sha_matches"]:
+                    file_result["status"] = "SOURCE_BLOB_MISMATCH_OR_MISSING"
+                    dataset_result["summary"]["files_skipped"] += 1
+                    dataset_result["files"].append(file_result)
+                    continue
                 file_result.update(
                     _inspect_delimited_file(path, SUPPORTED_EXTENSIONS[extension])
                 )
@@ -177,6 +206,8 @@ def scan_manifest(
                     dataset_result["summary"]["duplicate_rows"] += (
                         file_result["duplicate_rows"]
                     )
+                    if not file_result["duplicate_scan_complete"]:
+                        dataset_result["summary"]["duplicate_scans_incomplete"] += 1
             except InspectionError as exc:
                 file_result["status"] = str(exc)
             dataset_result["files"].append(file_result)

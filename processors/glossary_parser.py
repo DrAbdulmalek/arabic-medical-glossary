@@ -3,7 +3,7 @@ Parse glossary entries from raw text using multiple strategies.
 Supports Arabic and English medical terms.
 
 The comma-separated and Markdown-bold patterns were adapted from the
-MIT-licensed Omni Medical Suite GlossaryParser
+MIT-declared Omni Medical Suite GlossaryParser
 (DrAbdulmalek/omni-medical-dictionaries, commit
 c648d7dd4fe8a89662fba3e8f1f29fd302967649), with local changes:
 - preserve the existing TermEntry API;

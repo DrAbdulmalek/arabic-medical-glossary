@@ -47,6 +47,17 @@ class TestArchiveMetadataAudit(unittest.TestCase):
         self.assertNotIn("files", result["metadata"])
         self.assertEqual(result["rights_assessment"], "NOT_ASSESSED")
 
+    def test_mismatched_returned_identifier_is_not_accepted(self):
+        payload = {"metadata": {"identifier": "different-item", "rights": "Public domain"}}
+        with patch(
+            "scripts.archive_metadata_audit.urlopen",
+            return_value=FakeResponse(json.dumps(payload).encode()),
+        ):
+            result = fetch_item_metadata("expected-item")
+        self.assertEqual(result["status"], "ITEM_IDENTIFIER_MISMATCH")
+        self.assertEqual(result["rights_assessment"], "NOT_ASSESSED")
+        self.assertEqual(result["metadata"], {})
+
     def test_invalid_identifier_never_calls_network(self):
         with patch("scripts.archive_metadata_audit.urlopen") as mocked:
             result = fetch_item_metadata("../unsafe")

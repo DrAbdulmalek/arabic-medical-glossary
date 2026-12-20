@@ -96,6 +96,14 @@ def fetch_item_metadata(identifier: str, timeout: float = 15.0) -> dict[str, Any
             "rights_assessment": "NOT_ASSESSED",
         }
 
+    if metadata.get("identifier") != identifier:
+        return {
+            "identifier": identifier,
+            "status": "ITEM_IDENTIFIER_MISMATCH",
+            "metadata": {},
+            "rights_assessment": "NOT_ASSESSED",
+        }
+
     selected = {
         key: value
         for key in ALLOWED_FIELDS

@@ -43,7 +43,7 @@ The 24 identifiers below were transcribed from the source repository's dataset R
 
 It allowlists identifier, title, creator, date/year, publisher, rights, license URL, collection, and media type. It does not retrieve item file lists, book files, scans, OCR text, or dictionary records. It rejects unsafe identifiers and caps each metadata response at 2 MiB.
 
-The dedicated CI job runs this lookup and prints the selected metadata for review. The output is ephemeral in the CI runner and is not committed to the repository.
+The dedicated CI job is configured to run this lookup and print the selected metadata for review. **No workflow run or status has yet been associated with the current PR head**, so the item-level metadata has not yet been confirmed by execution. The output, when run, is ephemeral in the CI runner and is not committed to the repository.
 
 ## Rights decision rules
 

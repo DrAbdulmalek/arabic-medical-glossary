@@ -48,7 +48,12 @@ class TestArchiveMetadataAudit(unittest.TestCase):
         self.assertEqual(result["rights_assessment"], "NOT_ASSESSED")
 
     def test_mismatched_returned_identifier_is_not_accepted(self):
-        payload = {"metadata": {"identifier": "different-item", "rights": "Public domain"}}
+        payload = {
+            "metadata": {
+                "identifier": "different-item",
+                "rights": "Public domain",
+            }
+        }
         with patch(
             "scripts.archive_metadata_audit.urlopen",
             return_value=FakeResponse(json.dumps(payload).encode()),

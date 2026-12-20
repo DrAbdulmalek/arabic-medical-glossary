@@ -50,7 +50,11 @@ class TestOmniDictionaryParserPatterns(unittest.TestCase):
             "Diabetes, a group of metabolic disorders characterized by hyperglycemia",
             source="synthetic:omni-import",
         )
-        definitions = {entry.definition for entry in results if entry.term.lower() == "diabetes"}
+        definitions = {
+            entry.definition
+            for entry in results
+            if entry.term.lower() == "diabetes"
+        }
         self.assertGreaterEqual(len(definitions), 2)
 
     def test_empty_and_non_glossary_input_are_safe(self):

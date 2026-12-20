@@ -188,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         output = Path(args.output)
         with output.open("x", encoding="utf-8") as handle:
             json.dump(report, handle, ensure_ascii=False, indent=2)
-            handle.write("\\n")
+            handle.write("\n")
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"metadata audit failed: {exc}", file=sys.stderr)
         return 2

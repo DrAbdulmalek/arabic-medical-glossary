@@ -1206,6 +1206,16 @@
     "method": "Public Archive.org metadata JSON endpoint only; no item files, OCR text, scans, or downloads.",
     "rights_interpretation": "Uploader-supplied rights/licenseurl metadata is a lead for review, not independent proof of permission or public-domain status.",
     "approval_count": 0,
-    "missing_identifiers": []
+    "missing_identifiers": [
+      "al-mawrid-al-qareeb",
+      "arabic-dictionary-awde",
+      "arabic-english-practical-dictionary",
+      "eng-ara-eng-dictionary",
+      "syrian-pharma-reference",
+      "word-to-word-bilingual-dictionary"
+    ],
+    "identifier_count": 24,
+    "dataset_count": 30,
+    "note": "eng-ara-eng-dictionary is a mixed-origin collection and has no single Archive.org item identifier; its component rights require separate review."
   }
 }

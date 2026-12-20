@@ -66,6 +66,8 @@ def _pattern_colon(text: str, source: str) -> List[TermEntry]:
     pattern = r"([^\n:]{2,80})[:：]\s*([^\n]{5,500})"
     for term, definition in re.findall(pattern, text):
         term = term.strip()
+        if term.startswith(("**", "__")):
+            continue
         if re.match(r"^(الفصل|Chapter|Section|القسم)", term):
             continue
         entries.append(_entry(term, definition, source, 0.8, "colon"))
@@ -132,11 +134,11 @@ def _pattern_bold_dict(text: str, source: str) -> List[TermEntry]:
     pattern = re.compile(
         r"(?:^|\n)\s*(\*{2}|_{2})(.+?)\1\s*[-–—:：]\s*(.+?)(?=\n|$)"
     )
-    return [
-        _entry(term, definition, source, 0.85, "bold_dict")
-        for term, definition in pattern.findall(text)
-        if term.strip() and definition.strip()
-    ]
+    entries = []
+    for _marker, term, definition in pattern.findall(text):
+        if term.strip() and definition.strip():
+            entries.append(_entry(term, definition, source, 0.85, "bold_dict"))
+    return entries
 
 
 def _detect_language(text: str) -> str:

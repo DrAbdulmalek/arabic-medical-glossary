@@ -8,7 +8,7 @@
 
 Reviewed the source repository tree, root `LICENSE`, and all 25 dataset README files under `data/`. The source repository contains 30 data groups and 82 files. This is a repository-evidence audit, not a legal opinion: no direct permission from copyright holders was obtained and no jurisdiction-specific legal determination was made.
 
-The root MIT file contains placeholder copyright fields. It can cover eligible project code, but does not automatically relicense books, scans, extracted dictionary entries, or third-party datasets included in the repository.
+The root MIT file contains placeholder copyright fields (`[year] [fullname]`). The same placeholder appears in the source repository's MIT file. This is not a complete rights audit for bundled assets and does not automatically relicense books, scans, extracted dictionary entries, or third-party datasets. The exact upstream code-licence text was preserved at `licenses/omni-medical-dictionaries-MIT.txt`; the placeholders have not been guessed or silently replaced.
 
 **Decision:** zero of the 30 groups is currently approved for redistribution into the canonical public repository. All remain held pending dataset-level rights and provenance evidence.
 

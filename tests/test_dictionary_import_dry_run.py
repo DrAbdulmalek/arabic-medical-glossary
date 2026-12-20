@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -16,6 +17,10 @@ class TestDictionaryImportDryRun(unittest.TestCase):
             "english,arabic\nheart,قلب\nheart,قلب\nliver,كبد\n",
             encoding="utf-8",
         )
+        file_bytes = self.csv_path.read_bytes()
+        git_blob_sha = hashlib.sha1(
+            f"blob {len(file_bytes)}\\0".encode("ascii") + file_bytes
+        ).hexdigest()
         self.manifest = {
             "schema_version": 1,
             "source_repository": "owner/source",
@@ -32,7 +37,7 @@ class TestDictionaryImportDryRun(unittest.TestCase):
                         {
                             "path": "data/sample/sample.csv",
                             "size_bytes": self.csv_path.stat().st_size,
-                            "git_blob_sha": "b" * 40,
+                            "git_blob_sha": git_blob_sha,
                         },
                         {
                             "path": "data/sample/book.pdf",

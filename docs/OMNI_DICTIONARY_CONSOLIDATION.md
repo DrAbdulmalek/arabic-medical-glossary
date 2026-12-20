@@ -13,7 +13,7 @@ The owner has designated `arabic-medical-glossary` as the canonical repository f
 
 ## 2. What is integrated in this PR
 
-The source repository's MIT-licensed `GlossaryParser` implements seven extraction patterns. The canonical repository already had colon, numbered, table, and parenthetical parsing. This PR adds the useful missing patterns to the existing parser without replacing its public interface:
+The source repository declares MIT for its code, and its `GlossaryParser` implements seven extraction patterns. The upstream LICENSE file contains placeholder copyright fields (`[year] [fullname]`); its exact text is preserved at `licenses/omni-medical-dictionaries-MIT.txt`, and the placeholders remain unresolved rather than being guessed. The canonical repository already had colon, numbered, table, and parenthetical parsing. This PR adds the useful missing patterns to the existing parser without replacing its public interface:
 
 - English term followed by Arabic definition, comma-separated.
 - Arabic term followed by English definition, comma-separated.

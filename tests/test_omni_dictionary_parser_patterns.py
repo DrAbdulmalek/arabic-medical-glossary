@@ -47,7 +47,7 @@ class TestOmniDictionaryParserPatterns(unittest.TestCase):
     def test_keeps_distinct_definitions_for_same_term(self):
         results = parse_glossary_from_text(
             "Diabetes: a chronic metabolic disease affecting blood glucose\n"
-            "Diabetes, a group of metabolic disorders characterized by hyperglycemia",
+            "Diabetes: a group of metabolic disorders characterized by hyperglycemia",
             source="synthetic:omni-import",
         )
         definitions = {

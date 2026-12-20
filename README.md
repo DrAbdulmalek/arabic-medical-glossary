@@ -5,6 +5,11 @@
 >
 > لا تُنسخ ملفات القواميس أو الكتب أو البيانات المشتقة إلى هذا المستودع قبل التحقق من ترخيص كل مصدر على حدة. راجع `docs/OMNI_DICTIONARY_CONSOLIDATION.md` وسجل الجرد `data/import-manifests/omni-medical-dictionaries-2026-12-20.json`.
 
+> **نسخة الاستعادة التاريخية (2026-10-14):**  
+> Hugging Face Bucket: `DrAbdulmalek/github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz` (11 MB، خاص).  
+> Google Drive: `github-repo-backups/2026-10-14/arabic-medical-glossary_2026-10-14.tar.gz`.  
+> SHA-256: `48f19b74d0a7ef762d5ee0ddc6298a26f4fbe41d51390691123c299c969cd04c`; آخر كومِت ضمن النسخة: `0b52555e39ed`. هذه النسخة لا تشمل تغييرات ما بعد تاريخها.
+
 # Arabic Medical Glossary & Terminology Base
 
 ثنائي اللغة عربي-إنجليزي — مصطلحات وعبارات طبية مستخلصة من النشرات الدوائية والمراجع السريرية

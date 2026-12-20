@@ -1,5 +1,5 @@
 permissions:
-  contents: write
+  contents: read
 
 name: Python Tests
 
@@ -38,3 +38,21 @@ jobs:
         pip install flake8 black
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
         black . --check --verbose
+  dictionary-safety:
+    name: Dictionary import safety tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run metadata audit tests
+        run: python -m unittest discover -s tests -p "test_archive_metadata_audit.py" -v
+      - name: Run dry-run import safety tests
+        run: python -m unittest discover -s tests -p "test_dictionary_import_dry_run.py" -v
+      - name: Run synthetic parser integration tests
+        run: python -m unittest discover -s tests -p "test_omni_dictionary_parser_patterns.py" -v

@@ -51,7 +51,10 @@ class TestDictionaryImportDryRun(unittest.TestCase):
         report = scan_manifest(self.manifest, self.root)
         dataset = report["datasets"][0]
         self.assertEqual(dataset["files"][0]["status"], "SKIPPED_HELD_RIGHTS_REVIEW")
-        self.assertEqual(dataset["files"][1]["status"], "SKIPPED_UNSUPPORTED_OR_NON_TABULAR")
+        self.assertEqual(
+            dataset["files"][1]["status"],
+            "SKIPPED_UNSUPPORTED_OR_NON_TABULAR",
+        )
         self.assertFalse(report["rights_approved_for_import"])
         self.assertFalse(report["import_performed"])
         self.assertEqual(report["summary"]["imported_records"], 0)

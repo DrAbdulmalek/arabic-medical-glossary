@@ -72,8 +72,10 @@ class TestDictionaryImportDryRun(unittest.TestCase):
         self.assertEqual(inspected["header"], ["english", "arabic"])
         self.assertEqual(inspected["data_rows_after_header"], 3)
         self.assertEqual(inspected["duplicate_rows"], 1)
-        self.assertEqual(dataset["summary"]["canonical_pair_conflicts"],
-                         "NOT_ASSESSED_NO_OWNER_APPROVED_COLUMN_MAPPING")
+        self.assertEqual(
+            dataset["summary"]["canonical_pair_conflicts"],
+            "NOT_ASSESSED_NO_OWNER_APPROVED_COLUMN_MAPPING",
+        )
         self.assertNotIn("heart", json.dumps(report, ensure_ascii=False))
         self.assertEqual(dataset["summary"]["imported_records"], 0)
 
@@ -84,8 +86,10 @@ class TestDictionaryImportDryRun(unittest.TestCase):
             {"path": "data/sample/linked.csv", "size_bytes": 1}
         ]
         report = scan_manifest(self.manifest, self.root, inspect_held=True)
-        self.assertEqual(report["datasets"][0]["files"][0]["status"],
-                         "SYMLINK_PATH_BLOCKED")
+        self.assertEqual(
+            report["datasets"][0]["files"][0]["status"],
+            "SYMLINK_PATH_BLOCKED",
+        )
 
     def test_missing_source_identity_fails_closed(self):
         manifest = dict(self.manifest)

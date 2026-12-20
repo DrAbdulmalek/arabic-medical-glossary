@@ -6,7 +6,7 @@
 
 ## Scope and evidence standard
 
-Reviewed the source repository tree, root `LICENSE`, and all 25 dataset README files under `data/`. The source repository contains 30 data groups and 82 files. This is a repository-evidence audit, not a legal opinion: no direct permission from copyright holders was obtained and no jurisdiction-specific legal determination was made.
+Reviewed the source repository tree, root `LICENSE`, and all 25 dataset README files under `data/`. The source repository contains 30 data groups and 82 files. This is a repository-evidence audit, not a legal opinion: no direct permission from copyright holders was obtained and no jurisdiction-specific legal determination was made. Item-level Archive.org metadata for all 30 source identifiers was not independently retrieved in this pass; consequently, no uploader-supplied rights field or licence URL is being treated as verified evidence.
 
 The root MIT file contains placeholder copyright fields (`[year] [fullname]`). The same placeholder appears in the source repository's MIT file. This is not a complete rights audit for bundled assets and does not automatically relicense books, scans, extracted dictionary entries, or third-party datasets. The exact upstream code-licence text was preserved at `licenses/omni-medical-dictionaries-MIT.txt`; the placeholders have not been guessed or silently replaced.
 
@@ -84,3 +84,10 @@ A source with unclear terms remains on hold. OCR does not remove copyright restr
 - Import must require a separate explicit allowlist entry after review, deterministic field mapping, provenance retention, duplicate/conflict reporting, and owner approval.
 - Never silently replace an existing English-Arabic pair. Conflicts go to a review queue.
 
+
+## External rights guidance consulted
+
+- Internet Archive's own Rights help page says it does not guarantee the copyright status of items or the accuracy of rights information on item pages; users must ensure their use is non-infringing. Rights information may be supplied by the uploader: https://archivesupport.zendesk.com/hc/en-us/articles/360014759692-Rights
+- Internet Archive's metadata documentation describes item-level `rights` and `licenseurl` fields. These fields are useful evidence to collect, but should be checked against the actual rights holder and licence terms: https://internetarchive.readthedocs.io/en/stable/metadata.html
+
+These sources support the conservative hold policy; they do not establish the rights status of any specific dictionary in the source repository.
